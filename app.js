@@ -144,12 +144,20 @@ const Legend = L.Control.extend({
   options: { position: 'bottomleft' },
   onAdd() {
     const d = L.DomUtil.create('div', 'legend');
-    d.innerHTML = '<span class="pin match sw">$2.4k</span> Yard, dishwasher &amp; W/D confirmed' +
+    const t = L.DomUtil.create('button', 'lgtoggle', d); t.type = 'button';
+    const body = L.DomUtil.create('div', 'lgbody', d);
+    body.innerHTML = '<span class="pin match sw">$2.4k</span> Yard, dishwasher &amp; W/D confirmed' +
       '<span class="pin sw">$2.4k</span> Not yet confirmed' +
       '<span class="pin pass sw">$2.4k</span> Passed';
-    const b = L.DomUtil.create('button', 'fit', d); b.type = 'button'; b.textContent = 'Fit to results';
+    const b = L.DomUtil.create('button', 'fit', body); b.type = 'button'; b.textContent = 'Fit to results';
     L.DomEvent.disableClickPropagation(d);
     b.addEventListener('click', fitToResults);
+    // on phones the key starts minimized; the choice is remembered on this device
+    let min = window.matchMedia('(max-width:760px)').matches;
+    try { const v = localStorage.getItem('pdx-legend-min'); if (v !== null) min = v === '1'; } catch (e) {}
+    const set = m => { min = m; d.classList.toggle('min', m); t.textContent = m ? 'Key' : '×'; t.title = m ? 'Show map key' : 'Hide map key'; t.setAttribute('aria-expanded', String(!m)); };
+    set(min);
+    t.addEventListener('click', () => { set(!min); try { localStorage.setItem('pdx-legend-min', min ? '1' : '0'); } catch (e) {} });
     return d;
   }
 });
