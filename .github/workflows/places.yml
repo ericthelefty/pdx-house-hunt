@@ -8,6 +8,7 @@ on:
       - scripts/fetch-places.mjs
       - scripts/fetch-photos.mjs
       - scripts/geocode-chains.mjs
+      - scripts/fetch-interstates.mjs
       - chains.json
       - .github/workflows/places.yml
   schedule:
@@ -36,14 +37,18 @@ jobs:
       - name: Collect places from OpenStreetMap
         run: node scripts/fetch-places.mjs
         continue-on-error: true   # keep the last good places.json; still save photos
+      - name: Save interstate freeway lines
+        run: node scripts/fetch-interstates.mjs
+        continue-on-error: true
       - name: Save listing photos
         run: node scripts/fetch-photos.mjs
       - name: Commit places.json and photos if they changed
         run: |
-          if [ -n "$(git status --porcelain places.json photos chains.json)" ]; then
+          if [ -n "$(git status --porcelain places.json photos chains.json interstates.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add places.json photos chains.json
+            if [ -f interstates.json ]; then git add interstates.json; fi
             git commit -m "Update nearby places and photos"
             git pull --rebase origin main
             git push

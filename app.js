@@ -308,7 +308,7 @@ function filtered() {
   const goneFavs = D.listings.filter(l => l.gone && isFav(l)).length;
   $('fGoneLbl').hidden = !goneFavs; $('goneCount').textContent = goneFavs ? `(${goneFavs})` : '';
   const ft = $('fType').value, fs = $('fSource').value, fst = $('fStatus').value, m = $('fMatch').checked, sp = $('fPass').checked, fv = $('fFav').checked;
-  const rows = D.listings.filter(l => (!l.gone || (isFav(l) && sg)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l) && inAreaFilter(l));
+  const rows = D.listings.filter(l => (!l.gone || (isFav(l) && sg)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l) && inAreaFilter(l) && hwyOk(l));
   const s = $('sort').value;
   rows.sort((a, c) => s === 'areas' ? (areasOf(c).length > 0) - (areasOf(a).length > 0) || c.firstSeen.localeCompare(a.firstSeen) || a.price - c.price : s === 'avail' ? availInfo(a).sort.localeCompare(availInfo(c).sort) || (a.price - c.price) : s === 'price' ? a.price - c.price : s === 'priceDesc' ? c.price - a.price : s === 'beds' ? (c.beds - a.beds) || (a.price - c.price)
     : (c.firstSeen.localeCompare(a.firstSeen)) || (isMatch(c) - isMatch(a)) || a.source.localeCompare(c.source));
@@ -339,7 +339,7 @@ function render() {
     const meta = [`${l.beds} bd`, `${l.baths} ba`]; if (l.sqft) meta.push(l.sqft.toLocaleString() + ' sq ft'); if (l.area) meta.push(l.area);
     body.append(el('div', 'meta', (l.title && l.title !== 'House for rent' ? l.title + ' · ' : '') + meta.join(' · ')));
     const tags = el('div', 'tags');
-    tags.append(el('span', 'tag src', l.source), ...areaTags(l), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry), tag('Dogs', l.dogs));
+    tags.append(el('span', 'tag src', l.source), ...areaTags(l), ...hwyTag(l), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry), tag('Dogs', l.dogs));
     body.append(tags);
     const sc = scoreEl(l); if (sc) body.append(sc);
     if (l.notes) body.append(el('div', 'notes', l.notes));
@@ -407,7 +407,7 @@ function setView(v) {
   if (v === 'map') setTimeout(() => { map.invalidateSize(); if (!mapFitted && !selected) fitToResults(); }, 50);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-['fType', 'fSource', 'fStatus', 'sort', 'fMatch', 'fPass', 'fArea'].forEach(id => $(id).addEventListener('change', render));
+['fType', 'fSource', 'fStatus', 'sort', 'fMatch', 'fPass', 'fArea', 'fHwy'].forEach(id => $(id).addEventListener('change', render));
 document.getElementById('favBtn').innerHTML = HEART_SVG + '<span>Favorites</span>';
 try { if (localStorage.getItem('pdx-show-gone') === '0') $('fGone').checked = false; } catch (e) {}
 $('fGone').addEventListener('change', () => { try { localStorage.setItem('pdx-show-gone', $('fGone').checked ? '1' : '0'); } catch (e) {} render(); });
@@ -433,6 +433,7 @@ fetch('listings.json', { cache: 'no-store' }).then(r => r.json()).then(j => {
   loadAreas().then(() => { drawAreas(); render(); showAreaAlert(); });
   fetch('chains.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { stores: [] })
     .then(j => { CHAINS = (j.stores || []).filter(s => s.lat != null && s.lng != null); drawChains(); updateChainLayer(); }).catch(() => {});
+  fetch('interstates.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.roads) { ROADS = j.roads; hwyCache.clear(); $('fHwy').hidden = false; render(); } }).catch(() => {});
   fetch('photos/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(p => { PHOTOS = p || {}; render(); }).catch(() => {});
   return fetch('places.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -820,3 +821,43 @@ function showAreaAlert() {
   b.append(show, ok); b.hidden = false;
 }
 renderAreaPanel();
+
+// ---------- distance to the interstates (I-5, I-84, I-205, I-405), from interstates.json ----------
+let ROADS = [];
+const hwyCache = new Map();
+const HWY_WARN_M = 400; // tag homes within about a quarter mile
+function nearestInterstate(l) {
+  if (l.lat == null || !ROADS.length) return null;
+  const k = l.lat + ',' + l.lng;
+  if (hwyCache.has(k)) return hwyCache.get(k);
+  const kx = 111320 * Math.cos(l.lat * Math.PI / 180), ky = 110540;
+  let best = null;
+  for (const r of ROADS) {
+    const p = r.pts;
+    for (let i = 1; i < p.length; i++) {
+      const x1 = (p[i - 1][1] - l.lng) * kx, y1 = (p[i - 1][0] - l.lat) * ky, x2 = (p[i][1] - l.lng) * kx, y2 = (p[i][0] - l.lat) * ky;
+      const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+      let t = L2 ? -(x1 * dx + y1 * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(x1 + t * dx, y1 + t * dy);
+      if (!best || d < best.m) best = { m: d, ref: r.ref };
+    }
+  }
+  hwyCache.set(k, best);
+  return best;
+}
+function hwyOk(l) {
+  const v = +($('fHwy').value || 0);
+  if (!v) return true;
+  const n = nearestInterstate(l);
+  return !n || n.m > v; // homes with no map location stay in
+}
+function hwyTag(l) {
+  const n = nearestInterstate(l);
+  if (!n || n.m > HWY_WARN_M) return [];
+  const blocks = Math.max(1, Math.round(n.m / 80));
+  const t = el('span', 'tag hwy', n.m < 120 ? `Next to ${n.ref}` : `${blocks} blocks from ${n.ref}`);
+  t.title = `About ${Math.round(n.m * 3.28)} ft from ${n.ref}`;
+  return [t];
+}
+try { const v = localStorage.getItem('pdx-hwy'); if (v !== null) $('fHwy').value = v; } catch (e) {}
+$('fHwy').addEventListener('change', () => { try { localStorage.setItem('pdx-hwy', $('fHwy').value); } catch (e) {} });

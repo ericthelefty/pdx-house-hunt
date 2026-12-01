@@ -231,3 +231,5 @@ body.drawing .layers{display:none}
 .areaalert[hidden]{display:none}
 .areaalert .linkbtn{background:none;border:0;padding:0;color:#1d4f7a;text-decoration:underline;font:inherit;cursor:pointer}
 @media (max-width:760px){.areas{max-width:220px}.drawbar{top:auto;bottom:12px}}
+.tag.hwy{background:#fff4e5;color:#9a3412;border-color:#fdba74}
+.tag.hwy::before{content:"🛣 ";font-size:10px}
