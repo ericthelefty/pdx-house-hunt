@@ -101,6 +101,10 @@
   {
    "date": "2026-12-01",
    "text": "Checked Zillow facts & features on 47 Zillow homes: confirmed 38 dishwashers and 42 yards/patios. Removed 2 furnished homes (6718 SW 36th Ave, 21 NE Wygant St). 8717 NE Webster St (Zillow) is off market."
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Marked 603 SE 48th Ave, 5333 SE 97th Ave and 2613 NE Clackamas St as no longer listed: their Redfin pages no longer show them for rent (603 SE 48th sold Aug 31). Refresh now checks Redfin pages for a FOR RENT label instead of an OFF MARKET label."
   }
  ],
  "listings": [
@@ -817,7 +821,7 @@
    "title": "House for rent",
    "address": "5212 NE Hassalo St",
    "area": "NE",
-   "price": 2325,
+   "price": 2250,
    "beds": 3,
    "baths": 2,
    "sqft": 1344,
@@ -828,7 +832,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/5212-NE-Hassalo-St-97213/home/26481542",
    "firstSeen": "2026-11-09",
-   "notes": "Listed by the property manager via ShowMojo. Price changed from $2,400 to $2,325 (11/22).",
+   "notes": "Listed by the property manager via ShowMojo. Price changed from $2,400 to $2,325 (11/22). Price changed from $2,325 to $2,250 (12/1).",
    "status": "new",
    "lat": 45.530315,
    "lng": -122.609864,
@@ -1200,7 +1204,7 @@
    "title": "House for rent",
    "address": "2011 SW Moss St",
    "area": "SW",
-   "price": 2495,
+   "price": 2395,
    "beds": 2,
    "baths": 2.5,
    "sqft": 1000,
@@ -1211,7 +1215,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/2011-SW-Moss-St-97219/home/202674402",
    "firstSeen": "2026-11-09",
-   "notes": "Listed by the property manager via AppFolio. Also on Zillow.",
+   "notes": "Listed by the property manager via AppFolio. Also on Zillow. Price changed from $2,495 to $2,395 (12/1).",
    "status": "new",
    "lat": 45.46799,
    "lng": -122.698599,
@@ -2215,7 +2219,8 @@
    "transit": 57,
    "bike": 91,
    "zip": "97266",
-   "type": "duplex"
+   "type": "duplex",
+   "gone": "2026-12-01"
   },
   {
    "id": "rf-26542865",
@@ -3610,7 +3615,8 @@
    "transit": 55,
    "bike": 82,
    "zip": "97232",
-   "type": "duplex"
+   "type": "duplex",
+   "gone": "2026-12-01"
   },
   {
    "id": "z-53812710",
@@ -4208,7 +4214,8 @@
    "zip": "97215",
    "type": "house",
    "firstSeen": "2026-11-28",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-01"
   },
   {
    "id": "rf-25801830",
