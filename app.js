@@ -115,7 +115,7 @@ function scoreEl(l) {
   return a;
 }
 function availInfo(l) {
-  if (l.gone) return { text: 'No longer listed', cls: 'gone', sort: '9999z' };
+  if (l.gone) return { text: 'Off the market', cls: 'gone', sort: '9999z' };
   const v = l.available;
   if (!v) return { text: 'Availability not listed', cls: 'unk', sort: '9999' };
   if (!isISO(v)) return { text: 'Avail. ' + v, cls: '', sort: '9998' };
@@ -318,7 +318,7 @@ function render() {
   const rows = filtered();
   const list = $('list'); list.replaceChildren();
   listingLayer.clearLayers(); markers = {};
-  $('count').textContent = `${rows.length} of ${D.listings.filter(l => !l.gone).length} homes` + ($('fFav').checked ? ' · favorites' : '') + areaCountText();
+  $('count').textContent = `${rows.length} of ${D.listings.filter(l => !l.gone || (isFav(l) && $('fGone').checked)).length} homes` + ($('fFav').checked ? ' · favorites' : '') + areaCountText();
   const wb = $('walkBanner');
   if (walkStore) {
     wb.replaceChildren(el('span', '', `Within a 10-minute walk of ${walkStore.chain} ${walkStore.name}`), el('button', 'linkbtn', 'Show all homes'));
@@ -448,6 +448,7 @@ map.on('popupclose', () => document.body.classList.remove('popup-open'));
 
 // ---------- editing ----------
 const FIELDS = [
+  { k: 'gone', label: 'Off the market (the listing was pulled or rented)', type: 'check', wide: true },
   { k: 'dishwasher', label: 'Dishwasher', type: 'tri' },
   { k: 'type', label: 'Home type', type: 'choice', opts: TYPES },
   { k: 'yard', label: 'Yard', type: 'choice', opts: [['yes', 'Yes'], ['patio', 'Patio only'], ['no', 'No'], ['?', 'Unknown']] },
@@ -497,6 +498,14 @@ function openEditor(id) {
     const wrap = el('label', 'field' + (f.type === 'textarea' || f.wide ? ' wide' : ''));
     wrap.append(el('span', 'flabel', f.label));
     let input;
+    if (f.type === 'check') {
+      wrap.className = 'field wide check';
+      input = el('input'); input.type = 'checkbox'; input.checked = !!l.gone;
+      input.name = f.k; wrap.replaceChildren(input, el('span', 'flabel', f.label));
+      if (base.gone && !l.gone) wrap.append(el('span', 'orig', 'Our listing check said it was off the market on ' + base.gone));
+      else if (base.gone) wrap.append(el('span', 'orig', 'Marked off the market when listings were refreshed (' + base.gone + ')'));
+      body.append(wrap); continue;
+    }
     if (f.type === 'tri' || f.type === 'choice') {
       input = el('select');
       for (const [v, t] of (f.opts || [['yes', 'Yes'], ['no', 'No'], ['?', 'Unknown']])) { const o = el('option', null, t); o.value = v; input.append(o); }
@@ -521,6 +530,7 @@ function openEditor(id) {
     e.preventDefault();
     const patch = {};
     for (const f of FIELDS) {
+      if (f.type === 'check') { const on = form.elements[f.k].checked; patch.gone = on ? (l.gone || base.gone || todayISO()) : (base.gone ? false : null); continue; }
       let v = form.elements[f.k].value.trim();
       if (f.k === 'photo') { if (v && !/^https:\/\//i.test(v)) { $('editError').textContent = 'Photo link must start with https://'; return; } patch.photo = v || null; continue; }
       if (f.type === 'number') { if (v === '') { v = null; } else { v = Number(v); if (!isFinite(v) || v < 0) { $('editError').textContent = f.label + ' must be a number.'; return; } } }
@@ -619,7 +629,7 @@ async function loadAreas() {
     const rows = await r.json();
     const sig = JSON.stringify(rows.map(a => [a.id, a.updated_at]));
     if (sig === areasSig) return false;
-    areasSig = sig; AREAS = rows; areaCache.clear(); return true;
+    areasSig = sig; AREAS = rows.filter(a => Array.isArray(a.coords) && a.coords.length >= 3); areaCache.clear(); return true;
   } catch (e) { console.warn('Could not load areas', e); return false; }
 }
 function inPoly(lat, lng, pts) {

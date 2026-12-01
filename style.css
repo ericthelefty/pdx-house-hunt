@@ -233,3 +233,7 @@ body.drawing .layers{display:none}
 @media (max-width:760px){.areas{max-width:220px}.drawbar{top:auto;bottom:12px}}
 .tag.hwy{background:#fff4e5;color:#9a3412;border-color:#fdba74}
 .tag.hwy::before{content:"🛣 ";font-size:10px}
+.field.check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-direction:row}
+.field.check input{width:18px;height:18px;margin:0}
+.field.check .flabel{font-weight:600;color:var(--ink)}
+.field.check .orig{flex-basis:100%}
