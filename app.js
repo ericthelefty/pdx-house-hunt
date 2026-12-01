@@ -9,7 +9,7 @@ const CATS = {
   restaurant: { label: 'Restaurant', plural: 'restaurants', color: '#d6336c' },
   library: { label: 'Library', plural: 'libraries', color: '#1c7ed6' },
 };
-const DEFAULT_OFF = ['restaurant']; // there are a lot of them; turn on from the Nearby panel
+const DEFAULT_OFF = Object.keys(CATS); // every place layer starts hidden; turn them on from the Nearby panel
 // one solid heart shape for every heart in the app: filled red when saved, red outline when not
 const HEART_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.24 2 12.16 2 8.4 2 5.32 4.42 2.9 7.5 2.9c1.74 0 3.41.81 4.5 2.09A5.98 5.98 0 0 1 16.5 2.9C19.58 2.9 22 5.32 22 8.4c0 3.76-3.4 6.84-8.55 11.49L12 21.2z"/></svg>';
 const STATUS = [['new','New'],['interested','Interested'],['contacted','Contacted'],['toured','Toured'],['pass','Pass']];
