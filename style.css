@@ -81,7 +81,12 @@ h1{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0;letter-spacing:-.0
 .legend{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px/1.9 Inter,sans-serif;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08);position:relative}
 .legend .sw{transform:none;font-size:10.5px;padding:0 5px;border-width:1.5px}
 .lgbody{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
-.lgtoggle{display:none}
+.lgtoggle{display:block;position:absolute;top:2px;right:4px;border:0;background:none;color:var(--muted,#666);font:600 13px/1 Inter,sans-serif;padding:4px;cursor:pointer}
+.lgtoggle:hover{color:var(--ink)}
+.legend:not(.min) .lgbody{padding-right:16px}
+.legend.min{padding:0}
+.legend.min .lgbody{display:none}
+.legend.min .lgtoggle{position:static;padding:7px 11px;color:var(--ink);font-size:12px}
 .legend .fit{grid-column:1/-1;margin-top:4px;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:3px 8px;cursor:pointer;line-height:1.5}
 .pop{min-width:220px}
 .pop .price{font-size:15px}
@@ -95,11 +100,6 @@ h1{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0;letter-spacing:-.0
   .controls select{padding:4px 6px;font-size:13px}
   .legend{font-size:11px;line-height:1.7;padding:6px 8px}
   .legend .sw{font-size:9.5px}
-  .lgtoggle{display:block;position:absolute;top:2px;right:4px;border:0;background:none;color:var(--muted,#666);font:600 13px/1 Inter,sans-serif;padding:4px;cursor:pointer}
-  .legend:not(.min) .lgbody{padding-right:16px}
-  .legend.min{padding:0}
-  .legend.min .lgbody{display:none}
-  .legend.min .lgtoggle{position:static;padding:7px 11px;color:var(--ink);font-size:12px}
   .layers{top:8px;right:8px;padding:7px 9px;font-size:12px;gap:2px}
   .layers .hint{display:none}
   .pop{min-width:0}

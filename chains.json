@@ -84,16 +84,6 @@
   },
   {
    "chain": "New Seasons",
-   "name": "Raleigh Hills",
-   "street": "7300 SW Beaverton Hillsdale Hwy",
-   "city": "Portland",
-   "state": "OR",
-   "zip": "97225",
-   "lat": 45.48602,
-   "lng": -122.75195
-  },
-  {
-   "chain": "New Seasons",
    "name": "Woodstock",
    "street": "4500 SE Woodstock Blvd",
    "city": "Portland",
@@ -111,116 +101,6 @@
    "zip": "97202",
    "lat": 45.46427,
    "lng": -122.65385
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Cedar Hills",
-   "street": "3495 SW Cedar Hills Blvd",
-   "city": "Beaverton",
-   "state": "OR",
-   "zip": "97005",
-   "lat": 45.49415,
-   "lng": -122.81023
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Milwaukie",
-   "street": "10830 SE Oak St",
-   "city": "Milwaukie",
-   "state": "OR",
-   "zip": "97222",
-   "lat": 45.44491,
-   "lng": -122.6282
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Tanasbourne",
-   "street": "10940 NE Evergreen Pkwy",
-   "city": "Hillsboro",
-   "state": "OR",
-   "zip": "97006",
-   "lat": 45.53684,
-   "lng": -122.86557
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Mountain Park",
-   "street": "3 Monroe Pkwy",
-   "city": "Lake Oswego",
-   "state": "OR",
-   "zip": "97035",
-   "lat": 45.43305,
-   "lng": -122.70488
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Palisades",
-   "street": "1377 McVey Ave",
-   "city": "Lake Oswego",
-   "state": "OR",
-   "zip": "97034",
-   "lat": 45.40579,
-   "lng": -122.67813
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Orenco Station",
-   "street": "1453 NE 61st Ave",
-   "city": "Hillsboro",
-   "state": "OR",
-   "zip": "97124",
-   "lat": 45.53452,
-   "lng": -122.91821
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Progress Ridge",
-   "street": "14805 SW Barrows Rd",
-   "city": "Beaverton",
-   "state": "OR",
-   "zip": "97007",
-   "lat": 45.42973,
-   "lng": -122.82962
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Happy Valley",
-   "street": "15861 SE Happy Valley Town Center Dr",
-   "city": "Happy Valley",
-   "state": "OR",
-   "zip": "97086",
-   "lat": 45.42755,
-   "lng": -122.50068
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Nyberg Rivers",
-   "street": "7703 SW Nyberg St",
-   "city": "Tualatin",
-   "state": "OR",
-   "zip": "97062",
-   "lat": 45.38272,
-   "lng": -122.75552
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Main Street",
-   "street": "1506 Main St",
-   "city": "Vancouver",
-   "state": "WA",
-   "zip": "98660",
-   "lat": 45.63266,
-   "lng": -122.67162
-  },
-  {
-   "chain": "New Seasons",
-   "name": "Fisher's Landing",
-   "street": "2100B SE 164th Ave",
-   "city": "Vancouver",
-   "state": "WA",
-   "zip": "98683",
-   "lat": 45.60625,
-   "lng": -122.50402
   },
   {
    "chain": "Trader Joe's",
@@ -261,76 +141,6 @@
    "zip": "97223",
    "lat": 45.46576,
    "lng": -122.75131
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Beaverton",
-   "street": "11753 SW Beaverton Hillsdale Hwy",
-   "city": "Beaverton",
-   "state": "OR",
-   "zip": "97005",
-   "lat": 45.48664,
-   "lng": -122.79789
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Clackamas",
-   "street": "9345 SE 82nd Ave",
-   "city": "Clackamas",
-   "state": "OR",
-   "zip": "97086",
-   "lat": 45.45549,
-   "lng": -122.57915
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Milwaukie",
-   "street": "15574 SE McLoughlin Blvd",
-   "city": "Milwaukie",
-   "state": "OR",
-   "zip": "97267",
-   "lat": 45.41028,
-   "lng": -122.62738
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Lake Oswego",
-   "street": "15391 SW Bangy Rd",
-   "city": "Lake Oswego",
-   "state": "OR",
-   "zip": "97035",
-   "lat": 45.41438,
-   "lng": -122.74289
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Gresham",
-   "street": "2083 NE Burnside Rd",
-   "city": "Gresham",
-   "state": "OR",
-   "zip": "97030",
-   "lat": 45.49948,
-   "lng": -122.41134
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Tigard",
-   "street": "16200 SW Pacific Hwy",
-   "city": "Tigard",
-   "state": "OR",
-   "zip": "97224",
-   "lat": 45.40435,
-   "lng": -122.79658
-  },
-  {
-   "chain": "Trader Joe's",
-   "name": "Hillsboro",
-   "street": "2285 NW 185th Ave",
-   "city": "Hillsboro",
-   "state": "OR",
-   "zip": "97124",
-   "lat": 45.53555,
-   "lng": -122.86758
   },
   {
    "chain": "Fred Meyer",
@@ -414,16 +224,6 @@
   },
   {
    "chain": "Fred Meyer",
-   "name": "Raleigh Hills",
-   "street": "7700 SW Beaverton Hillsdale Hwy",
-   "city": "Portland",
-   "state": "OR",
-   "zip": "97225",
-   "lat": 45.48609,
-   "lng": -122.75585
-  },
-  {
-   "chain": "Fred Meyer",
    "name": "Stadium",
    "street": "100 NW 20th Pl",
    "city": "Portland",
@@ -471,36 +271,6 @@
    "zip": "97213",
    "lat": 45.53664,
    "lng": -122.6189
-  },
-  {
-   "chain": "Whole Foods",
-   "name": "Bridgeport",
-   "street": "7380 SW Bridgeport Rd",
-   "city": "Tigard",
-   "state": "OR",
-   "zip": "97224",
-   "lat": 45.394,
-   "lng": -122.75317
-  },
-  {
-   "chain": "Whole Foods",
-   "name": "Greenway",
-   "street": "12220 SW Scholls Ferry Rd",
-   "city": "Tigard",
-   "state": "OR",
-   "zip": "97223",
-   "lat": 45.44392,
-   "lng": -122.8018
-  },
-  {
-   "chain": "Whole Foods",
-   "name": "Tanasbourne",
-   "street": "9940 NE Cornell Rd",
-   "city": "Hillsboro",
-   "state": "OR",
-   "zip": "97124",
-   "lat": 45.53382,
-   "lng": -122.87732
   }
  ]
 }

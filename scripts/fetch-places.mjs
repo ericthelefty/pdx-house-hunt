@@ -2,6 +2,7 @@
 // (Overpass API) and writes places.json. Run by .github/workflows/places.yml.
 // If every server fails, it exits with an error and leaves the existing places.json alone.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { inPortland } from './in-portland.mjs';
 
 const RADIUS_M = 1600; // ~1 mile around each listing
 const ENDPOINTS = [
@@ -136,6 +137,8 @@ try {
 if (prevFile && failedCats.length) {
   for (const p of prevFile.places) if (failedCats.includes(p.cat) && !p.id.startsWith('obdb-') && !seen.has(p.id)) { seen.add(p.id); places.push(p); }
 }
+// only keep places inside Portland city limits
+{ const before = places.length; const kept = places.filter(p => inPortland(p.lat, p.lng)); places.length = 0; places.push(...kept); console.log(`Dropped ${before - kept.length} places outside Portland city limits`); }
 places.sort((a, b) => a.id.localeCompare(b.id));
 
 const counts = Object.fromEntries(Object.keys(CATS).map(c => [c, places.filter(p => p.cat === c).length]));

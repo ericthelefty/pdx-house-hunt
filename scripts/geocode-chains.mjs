@@ -2,6 +2,7 @@
 // Store lists come from the chains' own websites; coordinates come from the
 // US Census address lookup, with OpenStreetMap's Nominatim as a fallback.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { inPortland } from './in-portland.mjs';
 
 const file = 'chains.json';
 const data = JSON.parse(readFileSync(file, 'utf8'));
@@ -31,5 +32,9 @@ for (const s of data.stores) {
   else { missing++; console.warn('Could not locate', s.chain, s.name, addr); }
   await sleep(300);
 }
+// keep only stores inside Portland city limits
+const before = data.stores.length;
+data.stores = data.stores.filter(s => s.lat == null || inPortland(s.lat, s.lng));
+if (data.stores.length !== before) { console.log(`Dropped ${before - data.stores.length} store(s) outside Portland city limits`); changed++; }
 if (changed) writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
 console.log(`Located ${changed} store(s); ${missing} still without coordinates.`);
