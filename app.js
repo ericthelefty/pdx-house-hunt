@@ -304,8 +304,11 @@ function statusSelect(l) {
   return sel;
 }
 function filtered() {
+  const sg = $('fGone').checked;
+  const goneFavs = D.listings.filter(l => l.gone && isFav(l)).length;
+  $('fGoneLbl').hidden = !goneFavs; $('goneCount').textContent = goneFavs ? `(${goneFavs})` : '';
   const ft = $('fType').value, fs = $('fSource').value, fst = $('fStatus').value, m = $('fMatch').checked, sp = $('fPass').checked, fv = $('fFav').checked;
-  const rows = D.listings.filter(l => (!l.gone || isFav(l)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l));
+  const rows = D.listings.filter(l => (!l.gone || (isFav(l) && sg)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l));
   const s = $('sort').value;
   rows.sort((a, c) => s === 'avail' ? availInfo(a).sort.localeCompare(availInfo(c).sort) || (a.price - c.price) : s === 'price' ? a.price - c.price : s === 'priceDesc' ? c.price - a.price : s === 'beds' ? (c.beds - a.beds) || (a.price - c.price)
     : (c.firstSeen.localeCompare(a.firstSeen)) || (isMatch(c) - isMatch(a)) || a.source.localeCompare(c.source));
@@ -406,6 +409,8 @@ function setView(v) {
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 ['fType', 'fSource', 'fStatus', 'sort', 'fMatch', 'fPass'].forEach(id => $(id).addEventListener('change', render));
 document.getElementById('favBtn').innerHTML = HEART_SVG + '<span>Favorites</span>';
+try { if (localStorage.getItem('pdx-show-gone') === '0') $('fGone').checked = false; } catch (e) {}
+$('fGone').addEventListener('change', () => { try { localStorage.setItem('pdx-show-gone', $('fGone').checked ? '1' : '0'); } catch (e) {} render(); });
 $('fFav').addEventListener('change', () => { $('favBtn').classList.toggle('on', $('fFav').checked); render(); fitToResults(); });
 $('favBtn').addEventListener('click', () => { $('fFav').checked = !$('fFav').checked; $('fFav').dispatchEvent(new Event('change')); });
 window.addEventListener('resize', () => map.invalidateSize());
