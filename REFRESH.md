@@ -25,6 +25,7 @@ What a refresh does:
 - Listings that come down get `gone: <date>` (Craigslist post returns 410/deleted; Redfin listing missing from search and its page shows off market). The app hides gone listings unless someone hearted them, and shows those with a "No longer listed" badge.
 - Skip room-rental conversions (e.g. 6 bedrooms in ~1,300 sq ft). Removed at Eric's request and not to be re-added: 5874 N Harvard St, 6786 N McKenna Ave.
 - Passed homes: statuses live in Supabase (`househunt.listing_edits`, `data->>'status' = 'pass'`), keyed by listing id. Before adding new homes, pull the passed ids, look up their addresses (including ones no longer in listings.json, from git history), and never add a new listing at a passed address. If a passed home is relisted under a new id (a Craigslist repost, a new zpid), update the existing record's URL and price instead, or, if it must be a new record, copy the pass status to the new id.
+- Favorite areas: Eric and his partner draw areas on the map (Supabase `househunt.areas`: name, coords as [lat, lng] pairs). After merging a refresh, check which new homes fall inside an area and list them first in the summary ("New in your areas: …"). The app also shows a 🔔 banner for new homes in areas since each device's last visit.
 - Same house on several sites: keep the first one added and note "Also on Redfin/Zillow"; use Redfin's page for Walk/Transit/Bike Scores and amenity confirmations.
 
 ## Grocery chain stores (New Seasons, Trader Joe's, Fred Meyer)

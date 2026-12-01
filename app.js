@@ -177,7 +177,7 @@ function popupFor(l, done) {
   d.append(el('div', 'avail ' + av.cls, av.text));
   const meta = [`${l.beds} bd`, `${l.baths} ba`]; if (l.sqft) meta.push(l.sqft.toLocaleString() + ' sq ft');
   d.append(el('div', 'meta', meta.join(' · ')));
-  const tags = el('div', 'tags'); tags.append(el('span', 'tag src', l.source), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry)); d.append(tags);
+  const tags = el('div', 'tags'); tags.append(el('span', 'tag src', l.source), ...areaTags(l), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry)); d.append(tags);
   const sc = scoreEl(l); if (sc) d.append(sc);
   if (l.notes) d.append(el('div', 'notes', l.notes));
   const act = el('div', 'actions');
@@ -308,9 +308,9 @@ function filtered() {
   const goneFavs = D.listings.filter(l => l.gone && isFav(l)).length;
   $('fGoneLbl').hidden = !goneFavs; $('goneCount').textContent = goneFavs ? `(${goneFavs})` : '';
   const ft = $('fType').value, fs = $('fSource').value, fst = $('fStatus').value, m = $('fMatch').checked, sp = $('fPass').checked, fv = $('fFav').checked;
-  const rows = D.listings.filter(l => (!l.gone || (isFav(l) && sg)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l));
+  const rows = D.listings.filter(l => (!l.gone || (isFav(l) && sg)) && (!fv || isFav(l)) && (!ft || typeOf(l) === ft) && (!fs || l.source === fs) && (!fst || st(l) === fst) && (!m || isMatch(l)) && (sp || fst === 'pass' || st(l) !== 'pass') && inWalk(l) && inAreaFilter(l));
   const s = $('sort').value;
-  rows.sort((a, c) => s === 'avail' ? availInfo(a).sort.localeCompare(availInfo(c).sort) || (a.price - c.price) : s === 'price' ? a.price - c.price : s === 'priceDesc' ? c.price - a.price : s === 'beds' ? (c.beds - a.beds) || (a.price - c.price)
+  rows.sort((a, c) => s === 'areas' ? (areasOf(c).length > 0) - (areasOf(a).length > 0) || c.firstSeen.localeCompare(a.firstSeen) || a.price - c.price : s === 'avail' ? availInfo(a).sort.localeCompare(availInfo(c).sort) || (a.price - c.price) : s === 'price' ? a.price - c.price : s === 'priceDesc' ? c.price - a.price : s === 'beds' ? (c.beds - a.beds) || (a.price - c.price)
     : (c.firstSeen.localeCompare(a.firstSeen)) || (isMatch(c) - isMatch(a)) || a.source.localeCompare(c.source));
   return rows;
 }
@@ -318,7 +318,7 @@ function render() {
   const rows = filtered();
   const list = $('list'); list.replaceChildren();
   listingLayer.clearLayers(); markers = {};
-  $('count').textContent = `${rows.length} of ${D.listings.filter(l => !l.gone).length} homes` + ($('fFav').checked ? ' · favorites' : '');
+  $('count').textContent = `${rows.length} of ${D.listings.filter(l => !l.gone).length} homes` + ($('fFav').checked ? ' · favorites' : '') + areaCountText();
   const wb = $('walkBanner');
   if (walkStore) {
     wb.replaceChildren(el('span', '', `Within a 10-minute walk of ${walkStore.chain} ${walkStore.name}`), el('button', 'linkbtn', 'Show all homes'));
@@ -339,7 +339,7 @@ function render() {
     const meta = [`${l.beds} bd`, `${l.baths} ba`]; if (l.sqft) meta.push(l.sqft.toLocaleString() + ' sq ft'); if (l.area) meta.push(l.area);
     body.append(el('div', 'meta', (l.title && l.title !== 'House for rent' ? l.title + ' · ' : '') + meta.join(' · ')));
     const tags = el('div', 'tags');
-    tags.append(el('span', 'tag src', l.source), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry), tag('Dogs', l.dogs));
+    tags.append(el('span', 'tag src', l.source), ...areaTags(l), ...typeTag(l), tag('Yard', l.yard), tag('Dishwasher', l.dishwasher), tag('W/D', l.laundry), tag('Dogs', l.dogs));
     body.append(tags);
     const sc = scoreEl(l); if (sc) body.append(sc);
     if (l.notes) body.append(el('div', 'notes', l.notes));
@@ -407,7 +407,7 @@ function setView(v) {
   if (v === 'map') setTimeout(() => { map.invalidateSize(); if (!mapFitted && !selected) fitToResults(); }, 50);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-['fType', 'fSource', 'fStatus', 'sort', 'fMatch', 'fPass'].forEach(id => $(id).addEventListener('change', render));
+['fType', 'fSource', 'fStatus', 'sort', 'fMatch', 'fPass', 'fArea'].forEach(id => $(id).addEventListener('change', render));
 document.getElementById('favBtn').innerHTML = HEART_SVG + '<span>Favorites</span>';
 try { if (localStorage.getItem('pdx-show-gone') === '0') $('fGone').checked = false; } catch (e) {}
 $('fGone').addEventListener('change', () => { try { localStorage.setItem('pdx-show-gone', $('fGone').checked ? '1' : '0'); } catch (e) {} render(); });
@@ -430,6 +430,7 @@ fetch('listings.json', { cache: 'no-store' }).then(r => r.json()).then(j => {
     applyEdits(); render(); showEditsBanner();
     if (editsOk) migrateLocalStatuses().then(render);
   });
+  loadAreas().then(() => { drawAreas(); render(); showAreaAlert(); });
   fetch('chains.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : { stores: [] })
     .then(j => { CHAINS = (j.stores || []).filter(s => s.lat != null && s.lng != null); drawChains(); updateChainLayer(); }).catch(() => {});
   fetch('photos/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(p => { PHOTOS = p || {}; render(); }).catch(() => {});
@@ -555,6 +556,7 @@ async function syncEdits() {
   const changed = await loadEdits();
   if (changed) { applyEdits(); render(); }
   showEditsBanner();
+  if (!drawing && await loadAreas()) { drawAreas(); render(); showAreaAlert(); }
 }
 window.addEventListener('focus', syncEdits);
 setInterval(() => { if (!document.hidden) syncEdits(); }, 60000);
@@ -600,3 +602,221 @@ function closeSheet(fromHistory) {
 $('sheetClose').addEventListener('click', () => closeSheet(false));
 window.addEventListener('popstate', () => closeSheet(true));   // phone back button/gesture closes it too
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('editor').open) closeSheet(false); });
+
+// ---------- favorite areas: drawn on the map, shared through Supabase (househunt.areas) ----------
+const AREAS_URL = 'https://rwgnqoekvafejhltqhri.supabase.co/rest/v1/areas';
+const AREA_COLORS = ['#2f7ab8', '#c2410c', '#7c3aed', '#0f766e', '#be185d', '#a16207'];
+const SEEN_KEY = 'pdx-areas-seen';
+let AREAS = [], areasSig = '', drawing = null;
+map.createPane('areaLabels'); map.getPane('areaLabels').style.zIndex = 640; map.getPane('areaLabels').style.pointerEvents = 'none';
+const areaLayer = L.layerGroup().addTo(map);
+const drawLayer = L.layerGroup().addTo(map);
+async function loadAreas() {
+  try {
+    const r = await fetch(AREAS_URL + '?select=*&order=created_at', { headers: sbHeaders, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const rows = await r.json();
+    const sig = JSON.stringify(rows.map(a => [a.id, a.updated_at]));
+    if (sig === areasSig) return false;
+    areasSig = sig; AREAS = rows; areaCache.clear(); return true;
+  } catch (e) { console.warn('Could not load areas', e); return false; }
+}
+function inPoly(lat, lng, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [yi, xi] = pts[i], [yj, xj] = pts[j];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const areaCache = new Map();
+function areasOf(l) {
+  if (l.lat == null) return [];
+  const k = l.id + '|' + l.lat + ',' + l.lng;
+  if (!areaCache.has(k)) areaCache.set(k, AREAS.filter(a => inPoly(l.lat, l.lng, a.coords)));
+  return areaCache.get(k);
+}
+function inAreaFilter(l) {
+  const v = $('fArea').value;
+  if (!v) return true;
+  const as = areasOf(l);
+  return v === 'any' ? as.length > 0 : as.some(a => a.id === v);
+}
+function areaTags(l) {
+  return areasOf(l).map(a => { const t = el('span', 'tag area', a.name); t.style.setProperty('--ac', a.color); return t; });
+}
+function areaCountText() {
+  const v = $('fArea') && $('fArea').value;
+  if (!v) return '';
+  return v === 'any' ? ' · in our areas' : ' · in ' + (AREAS.find(a => a.id === v)?.name || 'area');
+}
+function fillAreaSelect() {
+  const sel = $('fArea'), cur = sel.value;
+  sel.replaceChildren();
+  const add = (v, t) => { const o = el('option', null, t); o.value = v; sel.append(o); };
+  add('', 'Anywhere'); if (AREAS.length) add('any', 'In any of our areas');
+  for (const a of AREAS) add(a.id, 'In ' + a.name);
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+  sel.hidden = !AREAS.length;
+  const so = $('sort').querySelector('option[value="areas"]');
+  if (AREAS.length && !so) { const o = el('option', null, 'In our areas first'); o.value = 'areas'; $('sort').append(o); }
+  if (!AREAS.length && so) { if ($('sort').value === 'areas') $('sort').value = 'newest'; so.remove(); }
+}
+function activeCount(a) { return D ? D.listings.filter(l => !l.gone && st(l) !== 'pass' && areasOf(l).some(x => x.id === a.id)).length : 0; }
+function drawAreas() {
+  areaLayer.clearLayers();
+  for (const a of AREAS) {
+    L.polygon(a.coords, { color: a.color, weight: 2, fillColor: a.color, fillOpacity: .08, interactive: false }).addTo(areaLayer);
+    const bb = L.polygon(a.coords).getBounds();
+    L.marker([bb.getNorth(), bb.getCenter().lng], { pane: 'areaLabels', interactive: false, icon: L.divIcon({ className: 'arealabel-icon', html: `<span class="arealabel" style="--ac:${a.color}">${esc(a.name)}</span>`, iconSize: [0, 0] }) }).addTo(areaLayer);
+  }
+  fillAreaSelect(); renderAreaPanel();
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// panel (map control, top left under the zoom buttons)
+const AreaCtl = L.Control.extend({
+  options: { position: 'topleft' },
+  onAdd() {
+    const d = L.DomUtil.create('div', 'areas'); d.id = 'areasPanel';
+    L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+    return d;
+  }
+});
+map.addControl(new AreaCtl());
+let areasOpen = false;
+function renderAreaPanel() {
+  const d = $('areasPanel'); if (!d) return;
+  d.replaceChildren();
+  const head = el('button', 'areas-title', `Our areas${AREAS.length ? ' (' + AREAS.length + ')' : ''} `);
+  head.type = 'button'; head.append(el('span', 'chev', areasOpen ? '▴' : '▾'));
+  head.onclick = () => { areasOpen = !areasOpen; renderAreaPanel(); };
+  d.append(head);
+  if (!areasOpen) return;
+  const body = el('div', 'areas-body');
+  if (!AREAS.length) body.append(el('div', 'hint', 'Outline neighborhoods you like. Homes inside get a tag, and you can filter or sort by them.'));
+  for (const a of AREAS) {
+    const row = el('div', 'arow');
+    const nm = el('button', 'aname'); nm.type = 'button'; nm.title = 'Zoom to ' + a.name;
+    const dot = el('span', 'adot'); dot.style.background = a.color;
+    nm.append(dot, el('span', null, a.name), el('span', 'acount', String(activeCount(a))));
+    nm.onclick = () => map.fitBounds(L.polygon(a.coords).getBounds(), { padding: [30, 30] });
+    const show = el('button', 'aact', 'Show'); show.type = 'button'; show.title = 'Show only homes in ' + a.name;
+    show.onclick = () => { $('fArea').value = a.id; render(); fitToResults(); };
+    const ren = el('button', 'aact', 'Rename'); ren.type = 'button';
+    ren.onclick = () => renameArea(a, row);
+    const del = el('button', 'aact del', 'Delete'); del.type = 'button';
+    del.onclick = () => deleteArea(a, row);
+    const acts = el('div', 'aacts'); acts.append(show, ren, del);
+    row.append(nm, acts); body.append(row);
+  }
+  const draw = el('button', 'drawbtn', '+ Draw an area'); draw.type = 'button';
+  draw.onclick = startDraw;
+  body.append(draw);
+  d.append(body);
+}
+async function sbAreas(method, q, body) {
+  const r = await fetch(AREAS_URL + q, { method, headers: { ...sbHeaders, Prefer: 'return=representation' }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return method === 'DELETE' ? null : r.json();
+}
+function inlineName(row, initial, onSave) {
+  const f = el('form', 'aform');
+  const inp = el('input'); inp.maxLength = 40; inp.value = initial; inp.placeholder = 'Area name, e.g. Alberta';
+  const ok = el('button', 'aact', 'Save'); ok.type = 'submit';
+  const no = el('button', 'aact', 'Cancel'); no.type = 'button';
+  f.append(inp, ok, no); row.replaceChildren(f); inp.focus(); inp.select();
+  no.onclick = () => { drawing && drawing.naming ? cancelDraw() : renderAreaPanel(); };
+  f.onsubmit = async e => { e.preventDefault(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } ok.disabled = true; try { await onSave(v); } catch (err) { toast('Couldn’t save — ' + err.message); ok.disabled = false; } };
+}
+function renameArea(a, row) {
+  inlineName(row, a.name, async v => { await sbAreas('PATCH', '?id=eq.' + a.id, { name: v, updated_at: new Date().toISOString() }); await loadAreas(); drawAreas(); render(); });
+}
+async function deleteArea(a, row) {
+  const n = activeCount(a);
+  const f = el('div', 'aform');
+  f.append(el('span', null, `Delete “${a.name}”?${n ? ' Homes stay; they just lose the tag.' : ''}`));
+  const y = el('button', 'aact del', 'Delete'); y.type = 'button';
+  const c = el('button', 'aact', 'Keep'); c.type = 'button'; c.onclick = renderAreaPanel;
+  y.onclick = async () => { y.disabled = true; try { await sbAreas('DELETE', '?id=eq.' + a.id); if ($('fArea').value === a.id) $('fArea').value = ''; await loadAreas(); drawAreas(); render(); toast('Area deleted.'); } catch (err) { toast('Couldn’t delete — ' + err.message); y.disabled = false; } };
+  f.append(y, c); row.replaceChildren(f);
+}
+
+// drawing: tap points on the map, then Finish
+function startDraw() {
+  if (isMobile()) setView('map');
+  drawing = { pts: [], naming: false };
+  document.body.classList.add('drawing');
+  map.doubleClickZoom.disable();
+  map.on('click', drawClick);
+  drawBar();
+}
+function drawClick(e) {
+  if (!drawing || drawing.naming) return;
+  drawing.pts.push([+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)]);
+  drawPreview(); drawBar();
+}
+function drawPreview() {
+  drawLayer.clearLayers();
+  const p = drawing.pts, col = AREA_COLORS[AREAS.length % AREA_COLORS.length];
+  if (p.length >= 3) L.polygon(p, { color: col, weight: 2, dashArray: '6 6', fillOpacity: .1, interactive: false }).addTo(drawLayer);
+  else if (p.length === 2) L.polyline(p, { color: col, weight: 2, dashArray: '6 6', interactive: false }).addTo(drawLayer);
+  for (const q of p) L.circleMarker(q, { radius: 4, color: col, weight: 2, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(drawLayer);
+}
+function drawBar() {
+  let bar = $('drawBar');
+  if (!bar) { bar = el('div', 'drawbar'); bar.id = 'drawBar'; document.querySelector('.mapwrap').append(bar); L.DomEvent.disableClickPropagation(bar); }
+  bar.replaceChildren();
+  if (drawing.naming) {
+    const row = el('div', 'drawrow'); bar.append(row);
+    inlineName(row, '', saveDrawn);
+    return;
+  }
+  const n = drawing.pts.length;
+  bar.append(el('span', 'drawmsg', n < 3 ? `Tap the map to outline an area (${n} of at least 3 points)` : `${n} points · keep tapping, or finish`));
+  const undo = el('button', 'aact', 'Undo'); undo.type = 'button'; undo.disabled = !n;
+  undo.onclick = () => { drawing.pts.pop(); drawPreview(); drawBar(); };
+  const fin = el('button', 'aact primary', 'Finish'); fin.type = 'button'; fin.disabled = n < 3;
+  fin.onclick = () => { drawing.naming = true; drawBar(); };
+  const can = el('button', 'aact', 'Cancel'); can.type = 'button'; can.onclick = cancelDraw;
+  bar.append(undo, fin, can);
+}
+function endDraw() {
+  drawing = null; drawLayer.clearLayers();
+  document.body.classList.remove('drawing');
+  map.off('click', drawClick); map.doubleClickZoom.enable();
+  const bar = $('drawBar'); if (bar) bar.remove();
+}
+function cancelDraw() { endDraw(); renderAreaPanel(); }
+async function saveDrawn(name) {
+  const row = { name, color: AREA_COLORS[AREAS.length % AREA_COLORS.length], coords: drawing.pts, created_by: myName() || null };
+  await sbAreas('POST', '', row);
+  endDraw(); areasOpen = true;
+  await loadAreas(); drawAreas(); render(); showAreaAlert();
+  const a = AREAS.find(x => x.name === name);
+  toast(`Saved “${name}” · ${a ? activeCount(a) : 0} homes inside`);
+}
+
+// alerts: new homes inside our areas since this device last looked
+function newInAreas() {
+  let seen = ''; try { seen = localStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
+  if (!seen) return [];
+  return D.listings.filter(l => !l.gone && st(l) !== 'pass' && l.firstSeen > seen && areasOf(l).some(a => a.created_at.slice(0, 10) <= l.firstSeen));
+}
+function markAreasSeen() { try { localStorage.setItem(SEEN_KEY, latest); } catch (e) {} }
+function showAreaAlert() {
+  const b = $('areaAlert');
+  if (!D || !AREAS.length) { b.hidden = true; return; }
+  let seen = ''; try { seen = localStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
+  if (!seen) { markAreasSeen(); b.hidden = true; return; } // first visit with areas: start counting from now
+  const fresh = newInAreas();
+  if (!fresh.length) { b.hidden = true; return; }
+  const names = [...new Set(fresh.flatMap(l => areasOf(l).map(a => a.name)))];
+  b.replaceChildren(el('span', null, `🔔 ${fresh.length} new ${fresh.length === 1 ? 'home' : 'homes'} in ${names.join(', ')} since your last visit`));
+  const show = el('button', 'linkbtn', 'Show them'); show.type = 'button';
+  show.onclick = () => { $('fArea').value = 'any'; $('sort').value = 'newest'; render(); fitToResults(); markAreasSeen(); b.hidden = true; };
+  const ok = el('button', 'linkbtn', 'Dismiss'); ok.type = 'button';
+  ok.onclick = () => { markAreasSeen(); b.hidden = true; };
+  b.append(show, ok); b.hidden = false;
+}
+renderAreaPanel();
