@@ -109,6 +109,10 @@
   {
    "date": "2026-12-05",
    "text": "Refresh: added 24 homes (904 NE 67th Ave, 12615 NE Shaver St, 5907 SE Mitchell St, 11756 SE Oak St, 8036 NE Flanders St, 6403 SE Carlton St, 6112 NE 55th Ave, 6941 N Smith St, 8809 SE Brooklyn St, 8668 N Olympia St, 4814 SE 62nd Ave, 10806 NE Prescott St #1, 3373 SE Francis St, 12519 SE Ramona St, 1116 SE Rhine St, 13625 SE Clay St, 521 N Ivy St, 360 NE 78th Ave, 8213 SE Aspen Summit Dr Unit 26, 14834 SE Main St, 7541 N Gilbert Ave, 800 NE 52nd Ave, 3127 NE 103rd Pl Apt A, 2009 SE Yamhill St). 7 price changes. Off the market: 12739 SE Division St, 2014 SE Tacoma St, 6802 N Borthwick Ave, 6308 SE Duke St, 15612 NE Couch St Unit 15612, 1614 SE Morrison St, 2975 NE Emerson St, 4321 SE 37th Ave, 3915 N Kiska St, 1410 NE Bryant Ct, 4801 SW Shattuck Rd, 5321 NE 14th Pl, 6033 NE 10th Ave, 1718 N Colfax St, 203 SE 129th Ave, 16049 NE Russell St, 3638 SE Lafayette Ct, 8301 NE Hassalo St, 2003 N Jantzen Ave. Back on the market: 6919 N Ida Ave, 2600 SE 59th Ave."
+  },
+  {
+   "date": "2026-12-05",
+   "text": "Removed 7086 SE Fern Ave: it is just outside Portland city limits."
   }
  ],
  "listings": [
@@ -3198,31 +3202,6 @@
    "zip": "97211",
    "type": "townhouse",
    "gone": "2026-12-01"
-  },
-  {
-   "id": "z-440017917",
-   "source": "Zillow",
-   "title": "Townhouse for rent",
-   "address": "7086 SE Fern Ave",
-   "area": "SE",
-   "price": 2699,
-   "beds": 3,
-   "baths": 3,
-   "sqft": 1700,
-   "available": "",
-   "yard": "yes",
-   "dishwasher": "yes",
-   "laundry": "yes",
-   "dogs": "small OK",
-   "url": "https://www.zillow.com/homedetails/7086-SE-Fern-Ave-Portland-OR-97206/440017917_zpid/",
-   "firstSeen": "2026-11-16",
-   "notes": "Price changed from $2,799 to $2,699 (11/17). Zillow facts: dishwasher included; fenced backyard with paver patio.",
-   "status": "new",
-   "lat": 45.459343,
-   "lng": -122.590576,
-   "photo": "https://photos.zillowstatic.com/fp/9280707af02ef731873c5e364b0cbe14-p_e.jpg",
-   "zip": "97206",
-   "type": "townhouse"
   },
   {
    "id": "z-58473070",
