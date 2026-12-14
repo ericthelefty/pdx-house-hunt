@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:15:00-08:00",
+ "updated": "2026-12-14T11:20:00-08:00",
  "criteria": {
   "maxRent": 3100,
   "minBeds": 2,
@@ -117,6 +117,10 @@
   {
    "date": "2026-12-12",
    "text": "Refresh: added 16 homes (10024 N James St, 5104 SE Ramona St, 3723 SE Gladstone St, 4236 S Corbett Ave #3, 2406 SW Troy St, 12618 SE Ramona St, 6949 N Burr Ave, 3847 SE 33rd Ave, 3336 SW Falcon St, 7563 N Fowler Ave, 1509 SE Belmont St, 5356 SE Flavel St, 13412 SE Harold St, 2405 SE Cora St, 5470 SE Bybee Blvd #B, 6049 SW 18th Dr). Price changes: 655 SE 148th Ave ($2,595 → $2,495); 236 NE Lombard St ($2,895 → $2,795); 2842 N Willis Blvd ($2,995 → $2,850); 10324 NE Fargo St ($2,375 → $2,300); 1230 N Buffalo St Unit A ($2,799 → $2,699); 634 NE Church St #1 ($2,295 → $2,195); 4832 SE 84th Ave ($2,900 → $2,750); 9126 NE Webster St ($2,995 → $2,895); 6107 NE 8th Ave ($2,625 → $2,599); 8218 N Hurst Ave #B ($2,250 → $2,000); 3127 NE 103rd Pl Apt A ($2,349 → $2,299); 2000 SE Tacoma St #3 ($2,950 → $2,900); 6522 SE 137th Ave ($2,325 → $2,290); 7316 N Haven Ave ($2,600 → $2,800). Back on the market: 7316 N Haven Ave, 9710 S Corbett Ln, 4801 SW Shattuck Rd. Off the market: 65 NE Morgan St, 5123 S Corbett Ave, 5907 SE Mitchell St, 8668 N Olympia St, 5103 SW Nevada Ct, 5707 NE 12th Ave, 904 NE 67th Ave, 2160 SE 96th Ave, 12244 SE Ramona St, 12232 SE Ramona St, 7554 NE Morris St, 2312-2328 SE 89th Ave, 2006 SE Insley St, 4922 SE 65th Ave, 7675 N Westanna Ave, 4423 SE 102nd Ave, 3813 SE Raymond St, 5635-5637 SW Kelly Ave, 8210 SE Aspen Summit Dr Unit 58, 5215 SE Tibbetts St, 3373 SE Francis St, 12519 SE Ramona St, 1116 SE Rhine St. Furnished rentals are always skipped."
+  },
+  {
+   "date": "2026-12-14",
+   "text": "Refresh: added 14705 SE Rhone St. Price changes: 1229 SE 139th Ave ($2,650 → $2,550); 3348 NE Hancock St ($2,600 → $2,500). Off the market: 4302 NE 15th Ave, 5104 SE Ramona St, 11814 SE Ash St. Zillow checked with data requests instead of page visits."
   }
  ],
  "listings": [
@@ -948,7 +952,7 @@
    "title": "House for rent",
    "address": "1229 SE 139th Ave",
    "area": "SE",
-   "price": 2650,
+   "price": 2550,
    "beds": 3,
    "baths": 2,
    "sqft": 1361,
@@ -959,7 +963,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/1229-SE-139th-Ave-97233/home/26547371",
    "firstSeen": "2026-11-09",
-   "notes": "Listed by the property manager via AppFolio.",
+   "notes": "Listed by the property manager via AppFolio. Price changed from $2,650 to $2,550 (12/14).",
    "status": "new",
    "lat": 45.514403,
    "lng": -122.521246,
@@ -4537,7 +4541,8 @@
    "zip": "97211",
    "type": "house",
    "firstSeen": "2026-11-28",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-14"
   },
   {
    "id": "rf-180899765",
@@ -4935,7 +4940,8 @@
    "zip": "97216",
    "type": "house",
    "firstSeen": "2026-12-01",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-14"
   },
   {
    "id": "z-53844861",
@@ -4993,7 +4999,7 @@
    "title": "House for rent",
    "address": "3348 NE Hancock St",
    "area": "NE",
-   "price": 2600,
+   "price": 2500,
    "beds": 2,
    "baths": 2,
    "sqft": 1000,
@@ -5003,7 +5009,7 @@
    "laundry": "yes",
    "dogs": "small OK",
    "url": "https://www.zillow.com/homedetails/3348-NE-Hancock-St-Portland-OR-97212/53875497_zpid/",
-   "notes": "Zillow facts: patio area with new landscaping. Dishwasher not listed.",
+   "notes": "Zillow facts: patio area with new landscaping. Dishwasher not listed. Price changed from $2,600 to $2,500 (12/14).",
    "lat": 45.536243,
    "lng": -122.629585,
    "photo": "https://photos.zillowstatic.com/fp/2842eb20245fccc5817a96de32daffd0-p_e.jpg",
@@ -5725,7 +5731,8 @@
    "title": "House for rent",
    "laundry": "yes",
    "firstSeen": "2026-12-12",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-14"
   },
   {
    "id": "rf-25789871",
@@ -6087,6 +6094,31 @@
    "area": "SW",
    "laundry": "yes",
    "firstSeen": "2026-12-12",
+   "status": "new"
+  },
+  {
+   "id": "z-53937919",
+   "source": "Zillow",
+   "title": "House for rent",
+   "address": "14705 SE Rhone St",
+   "area": "SE",
+   "zip": "97236",
+   "price": 2665,
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1486,
+   "available": "",
+   "yard": "yes",
+   "dishwasher": "yes",
+   "laundry": "yes",
+   "dogs": "yes",
+   "type": "house",
+   "url": "https://www.zillow.com/homedetails/14705-SE-Rhone-St-Portland-OR-97236/53937919_zpid/",
+   "notes": "Zillow facts: dishwasher included; patio and fenced yard; solar power.",
+   "lat": 45.496475,
+   "lng": -122.51184,
+   "photo": "https://photos.zillowstatic.com/fp/ea63262b0c379896075f6abc2708b174-p_e.jpg",
+   "firstSeen": "2026-12-14",
    "status": "new"
   }
  ]
