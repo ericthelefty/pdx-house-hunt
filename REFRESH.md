@@ -44,3 +44,4 @@ The GitHub Action fills in coordinates with the US Census address lookup.
 Every listing has a `type`: `house` (default when missing), `townhouse`, or `duplex` (duplex, half-plex, triplex, fourplex).
 Set it from the site's property type, or from the title/description when the site gets it wrong.
 Yard can be `yes`, `patio` (patio/balcony only, no real yard), `no` or `?`. Only `yes` counts toward "Confirmed yard, dishwasher, and W/D".
+- Homes added in the latest refresh (`firstSeen` equal to the newest `firstSeen` date) get an orange NEW tag on their map pin, drawn above other pins, plus the "New" badge on their card. Nothing extra to do: giving new homes today's `firstSeen` is enough, and the tag moves to the next batch on the following refresh.

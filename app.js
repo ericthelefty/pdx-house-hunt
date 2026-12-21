@@ -148,7 +148,8 @@ const Legend = L.Control.extend({
     const body = L.DomUtil.create('div', 'lgbody', d);
     body.innerHTML = '<span class="pin match sw">$2.4k</span> Yard, dishwasher &amp; W/D confirmed' +
       '<span class="pin sw">$2.4k</span> Not yet confirmed' +
-      '<span class="pin pass sw">$2.4k</span> Passed';
+      '<span class="pin pass sw">$2.4k</span> Passed' +
+      '<span class="pinnew sw">NEW</span> Added in the latest refresh';
     const b = L.DomUtil.create('button', 'fit', body); b.type = 'button'; b.textContent = 'Fit to results';
     L.DomEvent.disableClickPropagation(d);
     b.addEventListener('click', fitToResults);
@@ -165,7 +166,8 @@ map.addControl(new Legend());
 
 function pinIcon(l) {
   const cls = 'pin' + (isMatch(l) ? ' match' : '') + (st(l) === 'pass' ? ' pass' : '') + (selected === l.id ? ' sel' : '');
-  return L.divIcon({ className: 'pin-icon', html: `<span class="${cls}">${isFav(l) ? '<svg class="pinheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.24 2 12.16 2 8.4 2 5.32 4.42 2.9 7.5 2.9c1.74 0 3.41.81 4.5 2.09A5.98 5.98 0 0 1 16.5 2.9C19.58 2.9 22 5.32 22 8.4c0 3.76-3.4 6.84-8.55 11.49L12 21.2z"/></svg>' : ''}${'$' + (l.price / 1000).toFixed(1) + 'k'}</span>`, iconSize: [0, 0] });
+  const isNew = latest && l.firstSeen === latest && st(l) !== 'pass';
+  return L.divIcon({ className: 'pin-icon', html: `<span class="${cls}">${isNew ? '<b class="pinnew">NEW</b>' : ''}${isFav(l) ? '<svg class="pinheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.24 2 12.16 2 8.4 2 5.32 4.42 2.9 7.5 2.9c1.74 0 3.41.81 4.5 2.09A5.98 5.98 0 0 1 16.5 2.9C19.58 2.9 22 5.32 22 8.4c0 3.76-3.4 6.84-8.55 11.49L12 21.2z"/></svg>' : ''}${'$' + (l.price / 1000).toFixed(1) + 'k'}</span>`, iconSize: [0, 0] });
 }
 
 function popupFor(l, done) {
@@ -357,7 +359,7 @@ function render() {
     it.addEventListener('mouseleave', () => hover(l.id, false));
     list.append(it);
     if (l.lat) {
-      const mk = L.marker([l.lat, l.lng], { icon: pinIcon(l), zIndexOffset: selected === l.id ? 1000 : isMatch(l) ? 500 : 0, riseOnHover: true })
+      const mk = L.marker([l.lat, l.lng], { icon: pinIcon(l), zIndexOffset: selected === l.id ? 1000 : (latest && l.firstSeen === latest && st(l) !== 'pass') ? 700 : isMatch(l) ? 500 : 0, riseOnHover: true })
         .bindTooltip(`${money(l.price)} · ${l.beds}bd/${l.baths}ba · ${l.address} · ${availInfo(l).text}`, { direction: 'top', offset: [0, -24] })
         .on('click', () => select(l.id, false));
       mk.addTo(listingLayer); markers[l.id] = mk;
