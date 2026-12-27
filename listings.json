@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:15:00-08:00",
+ "updated": "2026-12-27T14:20:00-08:00",
  "criteria": {
   "maxRent": 3100,
   "minBeds": 2,
@@ -125,6 +125,10 @@
   {
    "date": "2026-12-21",
    "text": "Refresh: added 17 homes (570 NE 55th Ave, 2615 NE 58th Ave, 9327 N Woolsey Ave, 407 NE 141st Pl, 513 NE 131st Pl, 2567 SE 58th Ave, 3793 SW Iowa St, 1508 SE Belmont St, 3165 N Winchell St, 5736 SE 85th Ave, 9845 N Lombard St, 9309 N Richmond Ave, 633 SW Sherman St, 5121 SE 63rd Ave, 6013 SW 18th Dr, 2907 N Russet St #B, 520 SE 155th Ave). Price changes: 6112 NE 55th Ave ($2,695 → $2,645); 2504 NE Alberta St Unit 2504 ($2,195 → $2,150); 6272 NE 6th Ave ($2,595 → $2,495); 2009 SE Yamhill St ($2,795 → $2,695); 11240 SW 53rd Ave ($2,999 → $2,899); 5804 N Borthwick Ave ($2,995 → $2,850); 3127 NE 103rd Pl Apt A ($2,299 → $2,249); 124 SE 28th Ave #A ($2,995 → $2,850); 470 SE 29th Ave ($2,995 → $2,750). Back on the market: 65 NE Morgan St, 5205 SE Boise St, 3638 SE Lafayette Ct. Off the market: 1361 NE 46th Ave, 6919 N Ida Ave, 4970 S Landing Dr, 4586 SE Carlton St, 7423 SE Sherrett St, 2627 SE 115th Ave, 614 NE Church St, 2128 SE Ash St, 1334 NE 118th Ave, 6941 N Smith St, 8809 SE Brooklyn St, 2406 SW Troy St, 7316 N Haven Ave, 346 NE Roth St, 3840 SE 102nd Ave #A, 7615 SE Evergreen St, 360 NE 78th Ave, 7541 N Gilbert Ave, 3847 SE 33rd Ave, 1509 SE Belmont St, 5356 SE Flavel St, 5470 SE Bybee Blvd #B, 14705 SE Rhone St. Skipped furnished homes 1342 SW Freeman St and 8216 N Hurst Ave #B."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Refresh: added 6 homes (2915 SE 133rd Ave, 9737 N Jersey St, 5338 SE Henderson St, 3761 SE 73rd Ave, 3330 SW Primrose St, 16645 SE Naegeli Dr). Price changes: 1230 N Buffalo St Unit A ($2,699 → $2,599); 8324 SE Rhine St Unit 14 ($1,495 → $1,450); 800 NE 52nd Ave ($3,075 → $2,995). Back on the market: 5215 SE Tibbetts St. Off the market: 5212 NE Hassalo St, 1211 N Winchell St, 2228 NE Halsey St Unit 2228, 5009 N Girard St #B, 10324 NE Fargo St, 4236 S Corbett Ave #3, 5804 N Borthwick Ave, 2600 SE 59th Ave, 13625 SE Clay St, 1508 SE Belmont St, 3165 N Winchell St, 9309 N Richmond Ave. Skipped furnished 522 NE Skidmore St."
   }
  ],
  "listings": [
@@ -865,7 +869,8 @@
    "walk": 70,
    "transit": 62,
    "bike": 96,
-   "zip": "97213"
+   "zip": "97213",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-26494847",
@@ -995,7 +1000,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/9010-NE-Eugene-St-97220/home/26548515",
    "firstSeen": "2026-11-09",
-   "notes": "Listed by the property manager via Avail. Also on Zillow.",
+   "notes": "Listed by the property manager via Avail. Also on Zillow. Redfin now shows it as sold, but Zillow still lists it for rent at $2,675 (12/27).",
    "status": "new",
    "lat": 45.537763,
    "lng": -122.570004,
@@ -1113,7 +1118,8 @@
    "walk": 20,
    "transit": 43,
    "bike": 63,
-   "zip": "97220"
+   "zip": "97220",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-26628288",
@@ -1662,7 +1668,8 @@
    "status": "new",
    "lat": 45.564976,
    "lng": -122.67361,
-   "photo": "https://photos.zillowstatic.com/fp/e36c16d1e4ef9ff4922a25903b256693-p_e.jpg"
+   "photo": "https://photos.zillowstatic.com/fp/e36c16d1e4ef9ff4922a25903b256693-p_e.jpg",
+   "gone": "2026-12-27"
   },
   {
    "id": "z-2071055283",
@@ -2164,7 +2171,8 @@
    "status": "new",
    "lat": 45.5043,
    "lng": -122.60184,
-   "photo": "https://photos.zillowstatic.com/fp/d992d78f41f7bfe2ab4a9bd6dd6de462-p_e.jpg"
+   "photo": "https://photos.zillowstatic.com/fp/d992d78f41f7bfe2ab4a9bd6dd6de462-p_e.jpg",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-25829610",
@@ -2345,7 +2353,7 @@
    "title": "1230 N Buffalo St",
    "address": "1230 N Buffalo St Unit A",
    "area": "N",
-   "price": 2699,
+   "price": 2599,
    "beds": 3,
    "baths": 2.5,
    "sqft": 1312,
@@ -2356,7 +2364,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/1230-N-Buffalo-St-97217/unit-A/home/55662780",
    "firstSeen": "2026-11-16",
-   "notes": "Amenities: Pet Friendly, A/C, Dishwasher, W/D In Unit, Patio/Balcony, Refrigerator, Private Yard, Outdoor Parking, Stainless Steel Appliances, Stove, Heat. Also on Zillow. Price changed from $2,849 to $2,799 (12/1). Price changed from $2,799 to $2,699 (12/12).",
+   "notes": "Amenities: Pet Friendly, A/C, Dishwasher, W/D In Unit, Patio/Balcony, Refrigerator, Private Yard, Outdoor Parking, Stainless Steel Appliances, Stove, Heat. Also on Zillow. Price changed from $2,849 to $2,799 (12/1). Price changed from $2,799 to $2,699 (12/12). Price changed from $2,699 to $2,599 (12/27).",
    "status": "new",
    "lat": 45.5751123,
    "lng": -122.6794078,
@@ -2430,7 +2438,7 @@
    "title": "8324 SE Rhine St",
    "address": "8324 SE Rhine St Unit 14",
    "area": "SE",
-   "price": 1495,
+   "price": 1450,
    "beds": 2,
    "baths": 2,
    "sqft": 912,
@@ -2441,7 +2449,7 @@
    "dogs": "yes",
    "url": "https://www.redfin.com/OR/Portland/8324-SE-Rhine-St-97266/unit-14/home/197702995",
    "firstSeen": "2026-11-16",
-   "notes": "Amenities: Pet Friendly, W/D In Unit, Patio/Balcony, Refrigerator, Outdoor Parking, Non-Smoking, Stove. Price changed from $1,595 to $1,495 (12/5).",
+   "notes": "Amenities: Pet Friendly, W/D In Unit, Patio/Balcony, Refrigerator, Outdoor Parking, Non-Smoking, Stove. Price changed from $1,595 to $1,495 (12/5). Price changed from $1,495 to $1,450 (12/27).",
    "status": "new",
    "lat": 45.4966908,
    "lng": -122.5770004,
@@ -2621,7 +2629,8 @@
    "transit": 53,
    "bike": 97,
    "zip": "97217",
-   "type": "townhouse"
+   "type": "townhouse",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-206763810",
@@ -2792,7 +2801,8 @@
    "transit": 59,
    "bike": 93,
    "zip": "97232",
-   "type": "townhouse"
+   "type": "townhouse",
+   "gone": "2026-12-27"
   },
   {
    "id": "cl-gHLLMxArGqB5eFWSjUnfu1",
@@ -4611,7 +4621,8 @@
    "zip": "97203",
    "type": "house",
    "firstSeen": "2026-11-28",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-207121112",
@@ -4659,14 +4670,13 @@
    "dogs": "small OK",
    "url": "https://www.zillow.com/homedetails/5215-SE-Tibbetts-St-Portland-OR-97206/53853393_zpid/",
    "firstSeen": "2026-11-28",
-   "notes": "Zillow facts: dishwasher mentioned; enclosed backyard with patio.",
+   "notes": "Zillow facts: dishwasher mentioned; enclosed backyard with patio. Back on the market (12/27).",
    "status": "new",
    "lat": 45.500427,
    "lng": -122.608734,
    "photo": "https://photos.zillowstatic.com/fp/f599a6a577a3ded02a674303b75d2b1b-p_e.jpg",
    "zip": "97206",
-   "type": "townhouse",
-   "gone": "2026-12-12"
+   "type": "townhouse"
   },
   {
    "id": "z-53833733",
@@ -5493,7 +5503,8 @@
    "area": "SE",
    "title": "Duplex for rent",
    "firstSeen": "2026-12-05",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "z-2061320933",
@@ -5627,7 +5638,7 @@
    "source": "Zillow",
    "address": "800 NE 52nd Ave",
    "zip": "97213",
-   "price": 3075,
+   "price": 2995,
    "beds": 3,
    "baths": 2,
    "sqft": 1795,
@@ -5640,7 +5651,7 @@
    "laundry": "yes",
    "dogs": "yes",
    "url": "https://www.zillow.com/homedetails/800-NE-52nd-Ave-Portland-OR-97213/53890525_zpid/",
-   "notes": "Zillow facts: dishwasher included; private backyard with storage shed; eating nook.",
+   "notes": "Zillow facts: dishwasher included; private backyard with storage shed; eating nook. Price changed from $3,075 to $2,995 (12/27).",
    "available": "2027-01-22",
    "area": "NE",
    "title": "House for rent",
@@ -5806,7 +5817,8 @@
    "title": "Townhouse for rent",
    "laundry": "yes",
    "firstSeen": "2026-12-12",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "rf-26463447",
@@ -6355,7 +6367,8 @@
    "laundry": "yes",
    "dogs": "yes",
    "firstSeen": "2026-12-21",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "z-53972275",
@@ -6380,7 +6393,8 @@
    "laundry": "yes",
    "dogs": "yes",
    "firstSeen": "2026-12-21",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "z-53861390",
@@ -6455,7 +6469,8 @@
    "laundry": "yes",
    "dogs": "yes",
    "firstSeen": "2026-12-21",
-   "status": "new"
+   "status": "new",
+   "gone": "2026-12-27"
   },
   {
    "id": "z-53835870",
@@ -6580,6 +6595,168 @@
    "area": "SE",
    "laundry": "yes",
    "firstSeen": "2026-12-21",
+   "status": "new"
+  },
+  {
+   "id": "rf-25735595",
+   "source": "Redfin",
+   "address": "2915 SE 133rd Ave",
+   "zip": "97236",
+   "price": 2395,
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1218,
+   "lat": 45.5007638,
+   "lng": -122.5266048,
+   "url": "https://www.redfin.com/OR/Portland/2915-SE-133rd-Ave-97236/home/25735595",
+   "photo": "https://ssl.cdn-redfin.com/photo/rent/9b38acc8-ee6f-42f3-8224-5fa9c6d39c7e/bigphoto/0_2.jpg",
+   "walk": 62,
+   "transit": 48,
+   "bike": 75,
+   "yard": "yes",
+   "dishwasher": "yes",
+   "type": "house",
+   "notes": "Hardwood floors, bonus room, fenced backyard, central AC; pet friendly. Amenities: dishwasher, W/D in unit, private yard, granite counters. Also on Zillow.",
+   "dogs": "yes",
+   "area": "SE",
+   "title": "House for rent",
+   "available": "",
+   "laundry": "yes",
+   "firstSeen": "2026-12-27",
+   "status": "new"
+  },
+  {
+   "id": "rf-25780667",
+   "source": "Redfin",
+   "address": "9737 N Jersey St",
+   "zip": "97203",
+   "price": 2900,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 1604,
+   "lat": 45.5969876,
+   "lng": -122.7610858,
+   "url": "https://www.redfin.com/OR/Portland/9737-N-Jersey-St-97203/home/25780667",
+   "photo": "https://ssl.cdn-redfin.com/photo/rent/c0aebd54-7802-4983-95e0-832701745951/bigphoto/0_2.jpg",
+   "walk": 71,
+   "transit": 45,
+   "bike": 93,
+   "yard": "yes",
+   "dishwasher": "yes",
+   "type": "townhouse",
+   "notes": "Two-story townhome with the main living area upstairs; available now. Amenities: A/C, dishwasher, W/D in unit, patio, private yard, garage. Zillow lists it as small-dog friendly.",
+   "dogs": "small OK",
+   "area": "N",
+   "title": "Townhouse for rent",
+   "available": "",
+   "laundry": "yes",
+   "firstSeen": "2026-12-27",
+   "status": "new"
+  },
+  {
+   "id": "rf-49682224",
+   "source": "Redfin",
+   "address": "5338 SE Henderson St",
+   "zip": "97206",
+   "price": 3080,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 1812,
+   "lat": 45.4691674,
+   "lng": -122.6079352,
+   "url": "https://www.redfin.com/OR/Portland/5338-SE-Henderson-St-97206/home/49682224",
+   "photo": "https://ssl.cdn-redfin.com/photo/rent/3d8e27ae-a179-4f06-87b3-d76167662ab6/bigphoto/0_2.jpg",
+   "walk": 64,
+   "transit": 43,
+   "bike": 97,
+   "yard": "yes",
+   "dishwasher": "yes",
+   "type": "house",
+   "notes": "Applications open 12/25 at 3 PM. Amenities: A/C, dishwasher, W/D in unit, patio, private yard, garage. Also on Zillow.",
+   "dogs": "yes",
+   "area": "SE",
+   "title": "House for rent",
+   "available": "",
+   "laundry": "yes",
+   "firstSeen": "2026-12-27",
+   "status": "new"
+  },
+  {
+   "id": "rf-190505006",
+   "source": "Redfin",
+   "address": "3761 SE 73rd Ave",
+   "zip": "97206",
+   "price": 2350,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1028,
+   "lat": 45.4951746,
+   "lng": -122.5884091,
+   "url": "https://www.redfin.com/OR/Portland/3761-SE-73rd-Ave-97206/home/190505006",
+   "photo": "https://ssl.cdn-redfin.com/photo/rent/a949ce9f-f140-4a33-a1ae-8002319f1f97/bigphoto/0_2.jpg",
+   "walk": 76,
+   "transit": 50,
+   "bike": 100,
+   "yard": "yes",
+   "dishwasher": "yes",
+   "type": "townhouse",
+   "notes": "2023 Foster-Powell townhome; $500 off the first month. Amenities: A/C, dishwasher, W/D in unit, patio, private yard.",
+   "dogs": "yes",
+   "area": "SE",
+   "title": "Townhouse for rent",
+   "available": "",
+   "laundry": "yes",
+   "firstSeen": "2026-12-27",
+   "status": "new"
+  },
+  {
+   "id": "z-53879149",
+   "source": "Zillow",
+   "address": "3330 SW Primrose St",
+   "zip": "97219",
+   "price": 3000,
+   "beds": 3,
+   "baths": 2,
+   "sqft": 2116,
+   "lat": 45.45924,
+   "lng": -122.71134,
+   "photo": "https://photos.zillowstatic.com/fp/c69b34ee1ad161b3026eaf3e21e26af9-p_e.jpg",
+   "type": "house",
+   "yard": "yes",
+   "dishwasher": "yes",
+   "url": "https://www.zillow.com/homedetails/3330-SW-Primrose-St-Portland-OR-97219/53879149_zpid/",
+   "notes": "Zillow facts: dishwasher included; large fenced backyard.",
+   "area": "SW",
+   "title": "House for rent",
+   "available": "",
+   "laundry": "yes",
+   "dogs": "yes",
+   "firstSeen": "2026-12-27",
+   "status": "new"
+  },
+  {
+   "id": "z-53920014",
+   "source": "Zillow",
+   "address": "16645 SE Naegeli Dr",
+   "zip": "97236",
+   "price": 2649,
+   "beds": 2,
+   "baths": 2,
+   "sqft": 1288,
+   "lat": 45.493217,
+   "lng": -122.4903,
+   "photo": "https://photos.zillowstatic.com/fp/90b2f277d69459e55c812916f8cee536-p_e.jpg",
+   "type": "house",
+   "yard": "?",
+   "dishwasher": "yes",
+   "url": "https://www.zillow.com/homedetails/16645-SE-Naegeli-Dr-Portland-OR-97236/53920014_zpid/",
+   "notes": "Zillow facts: dishwasher included. No yard listed.",
+   "area": "SE",
+   "title": "House for rent",
+   "available": "",
+   "laundry": "yes",
+   "dogs": "yes",
+   "firstSeen": "2026-12-27",
    "status": "new"
   }
  ]
