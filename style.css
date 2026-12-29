@@ -141,7 +141,7 @@ body.popup-open .layers,body.popup-open .legend{display:none}
 .heart:hover{transform:scale(1.08)}
 .heart.on{background:#fdecea;border-color:#f3c1bb}
 .heart:disabled{opacity:.7}
-.item .ibody{padding-right:34px}
+.item .ibody{padding-right:72px}
 .herowrap{position:relative}
 .herowrap .heart{top:8px;right:8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .favbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:#c0392b;border-radius:8px;padding:5px 11px;cursor:pointer}
@@ -259,3 +259,8 @@ body.drawing .layers{display:none}
 .swatch.on{box-shadow:0 0 0 2px var(--ink)}
 .editarea .drawmsg{flex-basis:100%;font-size:12px;color:var(--mute)}
 .drawbtn:disabled{opacity:.45;cursor:default}
+.svlink{position:absolute;top:6px;right:46px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;z-index:2}
+.svlink svg{width:18px;height:18px;fill:#e8a400;stroke:#9a6b00;stroke-width:.8}
+.svlink:hover{transform:scale(1.08);background:#fff8e1}
+.herowrap .svlink{top:8px;right:50px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sheet .herowrap .svlink{top:auto;bottom:10px;right:60px;width:40px;height:40px}

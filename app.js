@@ -173,7 +173,7 @@ function pinIcon(l) {
 function popupFor(l, done) {
   const d = el('div', 'pop');
   d.addEventListener('click', e => e.stopPropagation());
-  const heroWrap = el('div', 'herowrap'); heroWrap.append(photoEl(l, 'hero'), heartButton(l)); d.append(heroWrap);
+  const heroWrap = el('div', 'herowrap'); heroWrap.append(photoEl(l, 'hero'), heartButton(l), streetViewLink(l)); d.append(heroWrap);
   const av = availInfo(l);
   const r = el('div', 'row'); r.append(el('span', 'price', money(l.price)), el('span', 'addr', l.address)); d.append(r);
   d.append(el('div', 'avail ' + av.cls, av.text));
@@ -331,7 +331,7 @@ function render() {
   for (const l of rows) {
     const it = el('div', 'item' + (isMatch(l) ? ' match' : '') + (st(l) === 'pass' ? ' dim' : '') + (selected === l.id ? ' sel' : ''));
     it.id = 'item-' + l.id;
-    it.append(photoEl(l, 'thumb'), heartButton(l));
+    it.append(photoEl(l, 'thumb'), heartButton(l), streetViewLink(l));
     const body = el('div', 'ibody'); it.append(body);
     const r1 = el('div', 'row');
     const av = availInfo(l);
@@ -466,6 +466,18 @@ const FIELDS = [
   { k: 'photo', label: 'Photo link (paste an image address to use a better shot)', type: 'url', wide: true },
 ];
 const isFav = l => !!l.fav;
+// Google Street View of the address, in a new tab
+function streetViewLink(l) {
+  const a = el('a', 'svlink');
+  a.href = l.lat != null
+    ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${l.lat},${l.lng}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address + ', Portland, OR')}`;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.title = 'Street View of ' + l.address; a.setAttribute('aria-label', a.title);
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M9.4 9.2h5.2c.9 0 1.6.7 1.6 1.6v4.4h-2v6.3h-4.4v-6.3h-2v-4.4c0-.9.7-1.6 1.6-1.6z"/></svg>';
+  a.addEventListener('click', e => e.stopPropagation());
+  return a;
+}
 function heartButton(l) {
   const b = el('button', 'heart' + (isFav(l) ? ' on' : '')); b.type = 'button';
   const setLabel = on => { b.innerHTML = HEART_SVG; b.title = on ? 'Remove from favorites' : 'Save as favorite'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', on); };
