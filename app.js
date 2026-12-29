@@ -677,13 +677,31 @@ function fillAreaSelect() {
   if (!AREAS.length && so) { if ($('sort').value === 'areas') $('sort').value = 'newest'; so.remove(); }
 }
 function activeCount(a) { return D ? D.listings.filter(l => !l.gone && st(l) !== 'pass' && areasOf(l).some(x => x.id === a.id)).length : 0; }
+// a point in the middle of an area for its label: the polygon's centroid, or (for oddly shaped areas
+// where that falls outside) the middle of the widest stretch of the area across its center line
+function areaCenter(pts) {
+  let A = 0, cy = 0, cx = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [y0, x0] = pts[j], [y1, x1] = pts[i], f = x0 * y1 - x1 * y0;
+    A += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f;
+  }
+  if (Math.abs(A) > 1e-12) { const c = [cy / (3 * A), cx / (3 * A)]; if (inPoly(c[0], c[1], pts)) return c; }
+  const ys = pts.map(p => p[0]), lat = (Math.min(...ys) + Math.max(...ys)) / 2, xs = [];
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [y0, x0] = pts[j], [y1, x1] = pts[i];
+    if ((y0 > lat) !== (y1 > lat)) xs.push(x0 + (lat - y0) * (x1 - x0) / (y1 - y0));
+  }
+  xs.sort((m, n) => m - n);
+  let best = null;
+  for (let k = 0; k + 1 < xs.length; k += 2) if (!best || xs[k + 1] - xs[k] > best[1] - best[0]) best = [xs[k], xs[k + 1]];
+  return best ? [lat, (best[0] + best[1]) / 2] : [lat, (Math.min(...pts.map(p => p[1])) + Math.max(...pts.map(p => p[1]))) / 2];
+}
 function drawAreas() {
   areaLayer.clearLayers();
   for (const a of AREAS) {
     if (editing && editing.id === a.id) continue;
     L.polygon(a.coords, { color: a.color, weight: 2, fillColor: a.color, fillOpacity: .08, interactive: false }).addTo(areaLayer);
-    const bb = L.polygon(a.coords).getBounds();
-    L.marker([bb.getNorth(), bb.getCenter().lng], { pane: 'areaLabels', interactive: false, icon: L.divIcon({ className: 'arealabel-icon', html: `<span class="arealabel" style="--ac:${a.color}">${esc(a.name)}</span>`, iconSize: [0, 0] }) }).addTo(areaLayer);
+    L.marker(areaCenter(a.coords), { pane: 'areaLabels', interactive: false, icon: L.divIcon({ className: 'arealabel-icon', html: `<span class="arealabel" style="--ac:${a.color}">${esc(a.name)}</span>`, iconSize: [0, 0] }) }).addTo(areaLayer);
   }
   fillAreaSelect(); renderAreaPanel();
 }

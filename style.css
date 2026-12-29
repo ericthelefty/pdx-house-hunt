@@ -224,7 +224,7 @@ body.drawing #map{cursor:crosshair}
 body.drawing .pin-icon,body.drawing .chain,body.drawing .leaflet-marker-icon{pointer-events:none}
 body.drawing .layers{display:none}
 .arealabel-icon{pointer-events:none}
-.arealabel{position:absolute;transform:translate(-50%,-120%);white-space:nowrap;font:700 12px Inter,sans-serif;color:var(--ac);background:rgba(255,255,255,.85);border:1px solid var(--ac);border-radius:999px;padding:1px 8px}
+.arealabel{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px Inter,sans-serif;color:var(--ac);background:rgba(255,255,255,.85);border:1px solid var(--ac);border-radius:999px;padding:1px 8px}
 .tag.area{background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac);border-color:color-mix(in srgb,var(--ac) 45%,#fff)}
 .tag.area::before{content:"◆ ";font-size:9px}
 .areaalert{background:#eef4fb;color:#1d4f7a;padding:8px 18px;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
