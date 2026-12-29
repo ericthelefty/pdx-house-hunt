@@ -392,6 +392,7 @@ function select(id, fromList) {
     if (isMobile()) {
       openSheet(l.id);
     } else {
+      if (listMin) setListMin(false, l);
       const n = $('item-' + id); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
@@ -873,3 +874,22 @@ function hwyTag(l) {
 }
 try { const v = localStorage.getItem('pdx-hwy'); if (v !== null) $('fHwy').value = v; } catch (e) {}
 $('fHwy').addEventListener('change', () => { try { localStorage.setItem('pdx-hwy', $('fHwy').value); } catch (e) {} });
+
+// ---------- desktop: hide/show the list panel (a click on a map pin opens it again) ----------
+let listMin = false;
+function setListMin(m, keepInView) {
+  listMin = m;
+  $('split').classList.toggle('list-min', m);
+  const t = $('listToggle');
+  t.setAttribute('aria-expanded', String(!m));
+  t.title = m ? 'Show the list' : 'Hide the list';
+  t.querySelector('.lt-arrow').textContent = m ? '›' : '‹';
+  try { localStorage.setItem('pdx-list-min', m ? '1' : '0'); } catch (e) {}
+  map.invalidateSize({ pan: false });
+  if (keepInView && keepInView.lat != null) {
+    const ll = L.latLng(keepInView.lat, keepInView.lng);
+    if (!map.getBounds().pad(-0.1).contains(ll)) map.panTo(ll);
+  }
+}
+$('listToggle').addEventListener('click', () => setListMin(!listMin));
+try { if (!isMobile() && localStorage.getItem('pdx-list-min') === '1') setListMin(true); } catch (e) {}
