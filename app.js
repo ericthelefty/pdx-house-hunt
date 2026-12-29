@@ -834,7 +834,7 @@ function showAreaAlert() {
 }
 renderAreaPanel();
 
-// ---------- distance to the interstates (I-5, I-84, I-205, I-405), from interstates.json ----------
+// ---------- distance to the interstates (I-5, I-84, I-205, I-405) and MLK Blvd, from interstates.json ----------
 let ROADS = [];
 const hwyCache = new Map();
 const HWY_WARN_M = 400; // tag homes within about a quarter mile

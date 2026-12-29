@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-27T14:20:00-08:00",
  "criteria": {
-  "maxRent": 3100,
+  "maxRent": 3200,
   "minBeds": 2,
   "minBaths": 1,
   "idealBaths": 1.5,
@@ -18,7 +18,7 @@
  "searches": [
   {
    "source": "Craigslist",
-   "url": "https://www.craigslist.org/search/subarea/mlt?cat=apa&housing_type=6&laundry=1&max_price=3100&min_bathrooms=1&min_bedrooms=2&pets_dog=1"
+   "url": "https://www.craigslist.org/search/subarea/mlt?cat=apa&housing_type=6&laundry=1&max_price=3200&min_bathrooms=1&min_bedrooms=2&pets_dog=1"
   },
   {
    "source": "Zillow",

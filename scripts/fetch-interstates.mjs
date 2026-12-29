@@ -1,10 +1,11 @@
-// Saves the interstate freeways around Portland (I-5, I-84, I-205, I-405) from OpenStreetMap
+// Saves the interstate freeways around Portland (I-5, I-84, I-205, I-405), plus Martin Luther King Jr Blvd
+// (treated like a freeway at Eric's request), from OpenStreetMap
 // as simplified lines in interstates.json. The app measures each home's distance to them.
 // Run by .github/workflows/places.yml. If Overpass fails, the existing file is kept.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 
 const BBOX = '45.38,-122.90,45.68,-122.40'; // south,west,north,east: Portland plus a margin
-const QUERY = `[out:json][timeout:120];way["highway"="motorway"]["ref"~"I ?-?(5|84|205|405)"](${BBOX});out geom;`;
+const QUERY = `[out:json][timeout:120];(way["highway"="motorway"]["ref"~"I ?-?(5|84|205|405)"](${BBOX});way["highway"~"^(trunk|primary|secondary)$"]["name"~"Martin Luther King"](${BBOX}););out geom;`;
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
 async function overpass() {
@@ -46,10 +47,11 @@ try {
   const roads = [];
   for (const w of ways) {
     if (!w.geometry) continue;
-    const ref = (w.tags.ref.match(/I ?-?(5|84|205|405)(?![0-9])/) || [])[1];
+    const mlk = /Martin Luther King/.test(w.tags.name || '');
+    const ref = mlk ? 'MLK Blvd' : ((w.tags.ref || '').match(/I ?-?(5|84|205|405)(?![0-9])/) || [])[1];
     if (!ref) continue;
     const pts = simplify(w.geometry.map(g => [+g.lat.toFixed(5), +g.lon.toFixed(5)]), 8);
-    roads.push({ ref: 'I-' + ref, pts });
+    roads.push({ ref: mlk ? ref : 'I-' + ref, pts });
   }
   roads.sort((a, b) => a.ref.localeCompare(b.ref) || a.pts[0][0] - b.pts[0][0]);
   const out = { updated: new Date().toISOString(), source: 'OpenStreetMap contributors (ODbL), via Overpass API', roads };
