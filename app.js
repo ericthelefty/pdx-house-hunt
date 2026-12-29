@@ -570,7 +570,7 @@ async function syncEdits() {
   const changed = await loadEdits();
   if (changed) { applyEdits(); render(); }
   showEditsBanner();
-  if (!drawing && await loadAreas()) { drawAreas(); render(); showAreaAlert(); }
+  if (!drawing && !editing && await loadAreas()) { drawAreas(); render(); showAreaAlert(); }
 }
 window.addEventListener('focus', syncEdits);
 setInterval(() => { if (!document.hidden) syncEdits(); }, 60000);
@@ -621,7 +621,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('editor
 const AREAS_URL = 'https://rwgnqoekvafejhltqhri.supabase.co/rest/v1/areas';
 const AREA_COLORS = ['#2f7ab8', '#c2410c', '#7c3aed', '#0f766e', '#be185d', '#a16207'];
 const SEEN_KEY = 'pdx-areas-seen';
-let AREAS = [], areasSig = '', drawing = null;
+let AREAS = [], areasSig = '', drawing = null, editing = null;
 map.createPane('areaLabels'); map.getPane('areaLabels').style.zIndex = 640; map.getPane('areaLabels').style.pointerEvents = 'none';
 const areaLayer = L.layerGroup().addTo(map);
 const drawLayer = L.layerGroup().addTo(map);
@@ -680,6 +680,7 @@ function activeCount(a) { return D ? D.listings.filter(l => !l.gone && st(l) !==
 function drawAreas() {
   areaLayer.clearLayers();
   for (const a of AREAS) {
+    if (editing && editing.id === a.id) continue;
     L.polygon(a.coords, { color: a.color, weight: 2, fillColor: a.color, fillOpacity: .08, interactive: false }).addTo(areaLayer);
     const bb = L.polygon(a.coords).getBounds();
     L.marker([bb.getNorth(), bb.getCenter().lng], { pane: 'areaLabels', interactive: false, icon: L.divIcon({ className: 'arealabel-icon', html: `<span class="arealabel" style="--ac:${a.color}">${esc(a.name)}</span>`, iconSize: [0, 0] }) }).addTo(areaLayer);
@@ -717,15 +718,15 @@ function renderAreaPanel() {
     nm.onclick = () => map.fitBounds(L.polygon(a.coords).getBounds(), { padding: [30, 30] });
     const show = el('button', 'aact', 'Show'); show.type = 'button'; show.title = 'Show only homes in ' + a.name;
     show.onclick = () => { $('fArea').value = a.id; render(); fitToResults(); };
-    const ren = el('button', 'aact', 'Rename'); ren.type = 'button';
-    ren.onclick = () => renameArea(a, row);
+    const ren = el('button', 'aact', 'Edit'); ren.type = 'button'; ren.title = 'Rename, recolor or reshape ' + a.name;
+    ren.onclick = () => startEdit(a);
     const del = el('button', 'aact del', 'Delete'); del.type = 'button';
     del.onclick = () => deleteArea(a, row);
     const acts = el('div', 'aacts'); acts.append(show, ren, del);
     row.append(nm, acts); body.append(row);
   }
   const draw = el('button', 'drawbtn', '+ Draw an area'); draw.type = 'button';
-  draw.onclick = startDraw;
+  draw.onclick = startDraw; draw.disabled = !!editing;
   body.append(draw);
   d.append(body);
 }
@@ -743,9 +744,6 @@ function inlineName(row, initial, onSave) {
   no.onclick = () => { drawing && drawing.naming ? cancelDraw() : renderAreaPanel(); };
   f.onsubmit = async e => { e.preventDefault(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } ok.disabled = true; try { await onSave(v); } catch (err) { toast('Couldn’t save — ' + err.message); ok.disabled = false; } };
 }
-function renameArea(a, row) {
-  inlineName(row, a.name, async v => { await sbAreas('PATCH', '?id=eq.' + a.id, { name: v, updated_at: new Date().toISOString() }); await loadAreas(); drawAreas(); render(); });
-}
 async function deleteArea(a, row) {
   const n = activeCount(a);
   const f = el('div', 'aform');
@@ -758,6 +756,7 @@ async function deleteArea(a, row) {
 
 // drawing: tap points on the map, then Finish
 function startDraw() {
+  if (editing) return;
   if (isMobile()) setView('map');
   drawing = { pts: [], naming: false };
   document.body.classList.add('drawing');
@@ -809,6 +808,79 @@ async function saveDrawn(name) {
   await loadAreas(); drawAreas(); render(); showAreaAlert();
   const a = AREAS.find(x => x.name === name);
   toast(`Saved “${name}” · ${a ? activeCount(a) : 0} homes inside`);
+}
+
+// editing an existing area: drag its corner points, tap a + to add a point, pick a point and remove it; rename and recolor
+const editLayer = L.layerGroup().addTo(map);
+function startEdit(a) {
+  if (drawing || editing) return;
+  if (isMobile()) setView('map');
+  editing = { id: a.id, name: a.name, color: a.color, pts: a.coords.map(p => [p[0], p[1]]), hist: [], sel: -1 };
+  areasOpen = false; drawAreas(); // fold the panel so it doesn't cover corner points
+  map.fitBounds(L.polygon(a.coords).getBounds(), { paddingTopLeft: [70, 110], paddingBottomRight: [40, 40] });
+  drawEdit(); editBar();
+}
+function editSnap() { editing.hist.push(editing.pts.map(p => [p[0], p[1]])); if (editing.hist.length > 50) editing.hist.shift(); }
+const vIcon = (sel, col) => L.divIcon({ className: 'vtx-icon', html: `<span class="vtx${sel ? ' sel' : ''}" style="--ac:${col}"></span>`, iconSize: [18, 18], iconAnchor: [9, 9] });
+const mIcon = col => L.divIcon({ className: 'vtx-icon', html: `<span class="vmid" style="--ac:${col}">+</span>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+function drawEdit() {
+  editLayer.clearLayers();
+  const e = editing, p = e.pts, col = e.color;
+  const poly = L.polygon(p, { color: col, weight: 2.5, fillColor: col, fillOpacity: .12, interactive: false }).addTo(editLayer);
+  p.forEach((q, i) => {
+    const m = L.marker(q, { icon: vIcon(e.sel === i, col), draggable: true, zIndexOffset: 2000, keyboard: false, bubblingMouseEvents: false }).addTo(editLayer);
+    m.on('dragstart', () => editSnap());
+    m.on('drag', ev => { const ll = ev.target.getLatLng(); p[i] = [+ll.lat.toFixed(5), +ll.lng.toFixed(5)]; poly.setLatLngs(p); });
+    m.on('dragend', () => { e.sel = i; drawEdit(); editBar(); });
+    m.on('click', () => { e.sel = e.sel === i ? -1 : i; drawEdit(); editBar(); });
+  });
+  p.forEach((q, i) => {
+    const r = p[(i + 1) % p.length], mid = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2];
+    const m = L.marker(mid, { icon: mIcon(col), zIndexOffset: 1500, keyboard: false, bubblingMouseEvents: false, title: 'Add a point here' }).addTo(editLayer);
+    m.on('click', () => { editSnap(); p.splice(i + 1, 0, [+mid[0].toFixed(5), +mid[1].toFixed(5)]); e.sel = i + 1; drawEdit(); editBar(); });
+  });
+}
+function editBar() {
+  let bar = $('drawBar');
+  if (!bar) { bar = el('div', 'drawbar'); bar.id = 'drawBar'; document.querySelector('.mapwrap').append(bar); L.DomEvent.disableClickPropagation(bar); L.DomEvent.disableScrollPropagation(bar); }
+  bar.replaceChildren();
+  const e = editing;
+  const f = el('form', 'editarea');
+  const inp = el('input'); inp.maxLength = 40; inp.value = e.name; inp.placeholder = 'Area name'; inp.setAttribute('aria-label', 'Area name');
+  inp.oninput = () => { e.name = inp.value; };
+  const sw = el('div', 'swatches');
+  for (const c of AREA_COLORS) {
+    const b = el('button', 'swatch' + (c === e.color ? ' on' : '')); b.type = 'button'; b.style.background = c; b.title = 'Use this color'; b.setAttribute('aria-label', 'Color ' + c);
+    b.onclick = () => { e.color = c; drawEdit(); editBar(); };
+    sw.append(b);
+  }
+  const msg = el('span', 'drawmsg', e.sel >= 0 ? `Point ${e.sel + 1} of ${e.pts.length} selected · drag it, or remove it` : 'Drag the dots to reshape · tap a + to add a point · tap a dot to select it');
+  const rm = el('button', 'aact del', 'Remove point'); rm.type = 'button'; rm.disabled = e.sel < 0 || e.pts.length <= 3;
+  rm.title = e.pts.length <= 3 ? 'An area needs at least 3 points' : 'Remove the selected point';
+  rm.onclick = () => { editSnap(); e.pts.splice(e.sel, 1); e.sel = -1; drawEdit(); editBar(); };
+  const undo = el('button', 'aact', 'Undo'); undo.type = 'button'; undo.disabled = !e.hist.length;
+  undo.onclick = () => { e.pts = e.hist.pop(); e.sel = -1; drawEdit(); editBar(); };
+  const ok = el('button', 'aact primary', 'Save'); ok.type = 'submit';
+  const no = el('button', 'aact', 'Cancel'); no.type = 'button'; no.onclick = endEdit;
+  const acts = el('div', 'aacts'); acts.append(rm, undo, ok, no);
+  f.append(inp, sw, msg, acts);
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const name = e.name.trim(); if (!name) { inp.focus(); return; }
+    ok.disabled = true;
+    try {
+      await sbAreas('PATCH', '?id=eq.' + e.id, { name, color: e.color, coords: e.pts, updated_at: new Date().toISOString() });
+      endEdit(true); await loadAreas(); drawAreas(); render();
+      const a = AREAS.find(x => x.id === e.id);
+      toast(`Saved “${name}” · ${a ? activeCount(a) : 0} homes inside`);
+    } catch (err) { toast('Couldn’t save — ' + err.message); ok.disabled = false; }
+  };
+  bar.append(f);
+}
+function endEdit(saved) {
+  editing = null; editLayer.clearLayers(); areasOpen = true;
+  const bar = $('drawBar'); if (bar) bar.remove();
+  if (saved !== true) drawAreas();
 }
 
 // alerts: new homes inside our areas since this device last looked
